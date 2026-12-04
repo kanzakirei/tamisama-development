@@ -274,17 +274,23 @@ div.left {
   margin: 2%;
 }
 
-.snsImage1,
-.snsImage2 {
+.content .snsImage1,
+.content .snsImage2 {
   position: absolute;
-  top: -5%;
-  left: -25%;
+  top: 50%;
+  left: 4%;
+  width: 40%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  object-fit: contain;
+  transform: translateY(-50%);
   overflow: visible;
-  scale: 40%;
 }
 
-.snsImage2 {
-  left: 25%;
+.content .snsImage2 {
+  left: auto;
+  right: 4%;
 }
 
 .snsText1,
@@ -751,25 +757,27 @@ summary::-webkit-details-marker {
   }
 
   /* トップアイコン */
-  .topIcon1 {
+  .topIcon1,
+  .topIcon2,
+  .topIcon3 {
     position: absolute;
+    width: 7%;
+    filter: drop-shadow(0 0 8px rgba(255, 0, 91, 0.55));
+  }
+
+  .topIcon1 {
     left: 13%;
     top: 13%;
-    width: 6%;
   }
 
   .topIcon2 {
-    position: absolute;
     left: 42%;
     top: 78%;
-    width: 6%;
   }
 
   .topIcon3 {
-    position: absolute;
     left: 85%;
     top: 27%;
-    width: 6%;
   }
 
   /* トップビデオ */

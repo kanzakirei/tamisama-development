@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="ribGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff79c6"/>
+      <stop offset="50%" stop-color="#d9268a"/>
+      <stop offset="100%" stop-color="#480d5e"/>
+    </linearGradient>
+    <linearGradient id="ribDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7a1572"/>
+      <stop offset="100%" stop-color="#270638"/>
+    </linearGradient>
+    <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0f8"/>
+      <stop offset="45%" stop-color="#ff4da6"/>
+      <stop offset="100%" stop-color="#9e004f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 左垂れリボン -->
+  <path d="M55 68 L26 106 L41 101 L48 114 L64 76 Z"
+        fill="url(#ribDark)" stroke="#1a0522" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M55 72 L33 101 L43 97 L48 106 L61 76 Z"
+        fill="url(#ribGrad)" opacity="0.75"/>
+
+  <!-- 右垂れリボン -->
+  <path d="M73 68 L102 106 L87 101 L80 114 L64 76 Z"
+        fill="url(#ribDark)" stroke="#1a0522" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M73 72 L95 101 L85 97 L80 106 L67 76 Z"
+        fill="url(#ribGrad)" opacity="0.75"/>
+
+  <!-- 左リボンループ -->
+  <path d="M58 55 C44 33, 14 28, 12 56 C10 82, 40 84, 58 68 Z"
+        fill="url(#ribGrad)" stroke="#1a0522" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M52 61 C41 53, 27 52, 24 60 C27 69, 41 70, 52 64 Z"
+        fill="#2e0842" opacity="0.55"/>
+  <path d="M21 43 C27 37, 39 38, 46 46"
+        fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- 右リボンループ -->
+  <path d="M70 55 C84 33, 114 28, 116 56 C118 82, 88 84, 70 68 Z"
+        fill="url(#ribGrad)" stroke="#1a0522" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M76 61 C87 53, 101 52, 104 60 C101 69, 87 70, 76 64 Z"
+        fill="#2e0842" opacity="0.55"/>
+  <path d="M107 43 C101 37, 89 38, 82 46"
+        fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- 中央結び目 -->
+  <rect x="52" y="47" width="24" height="28" rx="9"
+        fill="url(#ribDark)" stroke="#1a0522" stroke-width="5"/>
+
+  <!-- 中央ハートジュエル -->
+  <path d="M64 73 C52 65, 49 55, 55 49 C59 45, 63 48, 64 52 C65 48, 69 45, 73 49 C79 55, 76 65, 64 73 Z"
+        fill="url(#gemGrad)" stroke="#1a0522" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="57" cy="53" rx="3" ry="1.8" transform="rotate(-25 57 53)" fill="#ffffff" opacity="0.9"/>
+
+  <!-- キラキラ -->
+  <path d="M19 22 L21 28 L27 30 L21 32 L19 38 L17 32 L11 30 L17 28 Z"
+        fill="#ffffff" stroke="#ff005b" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M108 86 L110 91 L115 93 L110 95 L108 100 L106 95 L101 93 L106 91 Z"
+        fill="#ffffff" stroke="#ff005b" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
