@@ -2,26 +2,36 @@ document.documentElement.style.overflow = "hidden";
 
 document.addEventListener('DOMContentLoaded', () => {
   setupSplitTextAnimation();
-  history.scrollRestoration = 'manual'
+  history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 });
 
-window.onload = function () {
-  document.getElementById("loading").classList.toggle("fadeOut");
+let isLoaded = false;
+
+function finishLoading() {
+  if (isLoaded) return;
+  isLoaded = true;
+  const loading = document.getElementById("loading");
+  if (loading) {
+    loading.classList.add("fadeOut");
+  }
   document.documentElement.style.overflow = "visible";
   playAnimation();
 }
 
+window.addEventListener('load', finishLoading);
+// 外部埋め込み等の読み込み遅延で操作不能になるのを防ぐフォールバック
+setTimeout(finishLoading, 5000);
+
 window.addEventListener('scroll', () => {
   const header = document.querySelector('header');
   const scrollGuide = document.querySelector('.scrollGuide');
-  if(window.scrollY > 50){
-    header.classList.add('scrolled')
-    scrollGuide.classList.add('scrolled')
+  const isScrolled = window.scrollY > 50;
+  if (header) {
+    header.classList.toggle('scrolled', isScrolled);
   }
-  else{
-    header.classList.remove('scrolled');
-    scrollGuide.classList.remove('scrolled')
+  if (scrollGuide) {
+    scrollGuide.classList.toggle('scrolled', isScrolled);
   }
 });
 
@@ -35,13 +45,13 @@ window.addEventListener('scroll', () => {
 function request(_endPoint, _json, _onSuccessed = null, _onErrored = null) {
   const headers = new Headers();
   headers.append('Content-Type', 'application/x-www-form-urlencoded');
-  const request = new Request(_endPoint, {
+  const req = new Request(_endPoint, {
     method: 'POST',
     mode: 'no-cors',
     headers: headers,
     body: _json
   });
-  fetch(request)
+  fetch(req)
     .then(response => {
       if (_onSuccessed != null) _onSuccessed(response);
     })
@@ -69,36 +79,48 @@ function playAnimation() {
 function onClickedContactButton() {
   const nameForm = document.getElementById("nameForm");
   const messageForm = document.getElementById("messageForm");
+  const formWrapper = document.getElementById('formWrapper');
+  const waitMessage = document.getElementById('waitMessage');
+  const thxMessage = document.getElementById('thxMessage');
 
-  if (nameForm && nameForm.value && messageForm && messageForm.value) {
-    document.getElementById('formWrapper').style.display = 'none';
-    document.getElementById('waitMessage').style.display = 'block';
+  if (
+    (nameForm instanceof HTMLInputElement || nameForm instanceof HTMLTextAreaElement) &&
+    (messageForm instanceof HTMLInputElement || messageForm instanceof HTMLTextAreaElement) &&
+    nameForm.value &&
+    messageForm.value
+  ) {
+    if (formWrapper) formWrapper.style.display = 'none';
+    if (waitMessage) waitMessage.style.display = 'block';
 
-    var api = "https://script.google.com/macros/s/AKfycbwyoAxPpNTmtEjGvoYi5qdz4cu8SvUfJpWAmhe-wSGQHCWK-kFSmn2UddnrUdbdo4yO/exec";
-    var json = JSON.stringify({ name: nameForm.value, message: messageForm.value });
-    request(api, json, function (json) {
-      document.getElementById('waitMessage').style.display = 'none';
-      document.getElementById('thxMessage').style.display = 'block';
+    const api = "https://script.google.com/macros/s/AKfycbwyoAxPpNTmtEjGvoYi5qdz4cu8SvUfJpWAmhe-wSGQHCWK-kFSmn2UddnrUdbdo4yO/exec";
+    const json = JSON.stringify({ name: nameForm.value, message: messageForm.value });
+    request(api, json, function () {
+      if (waitMessage) waitMessage.style.display = 'none';
+      if (thxMessage) thxMessage.style.display = 'block';
     });
   }
 }
 
 function onClickedNavigationButton(element) {
-  element.classList.toggle("active");
-  let navigation = document.getElementById("navigation");
-  if (navigation.classList.length > 0) {
-    navigation.classList.toggle("fadeIn");
-    navigation.classList.toggle("fadeOut");
+  if (element) {
+    element.classList.toggle("active");
   }
-  else {
+  const navigation = document.getElementById("navigation");
+  if (!navigation) return;
+  if (navigation.classList.contains("fadeIn")) {
+    navigation.classList.remove("fadeIn");
+    navigation.classList.add("fadeOut");
+  } else {
+    navigation.classList.remove("fadeOut");
     navigation.classList.add("fadeIn");
   }
 }
 
 function setupSplitTextAnimation() {
   const targets = document.querySelectorAll(".splitTextAnimation");
-  
+
   targets.forEach((target) => {
+    if (!(target instanceof HTMLElement)) return;
     const textContent = target.innerText;
     target.textContent = '';
 
@@ -106,12 +128,12 @@ function setupSplitTextAnimation() {
       if (char === '\n') {
         const br = document.createElement('br');
         target.appendChild(br);
-        return; 
+        return;
       }
 
       const span = document.createElement('span');
-      span.innerText = char === ' ' ? '\u00A0' : char; 
-      span.style.setProperty('--delay', index); 
+      span.innerText = char === ' ' ? '\u00A0' : char;
+      span.style.setProperty('--delay', String(index));
       span.classList.add('char');
       target.appendChild(span);
     });

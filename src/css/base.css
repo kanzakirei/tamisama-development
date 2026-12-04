@@ -271,7 +271,7 @@ footer .content a img {
 @keyframes fadeInAnime {
   from {
     visibility: visible;
-    opacity: 1;
+    opacity: 0;
   }
 
   to {
@@ -333,7 +333,7 @@ footer .content a img {
   }
 
   100% {
-    transform: translateX(7) rotate(3deg);
+    transform: translateX(7%) rotate(3deg);
   }
 }
 
@@ -724,7 +724,7 @@ summary::-webkit-details-marker {
 
   #navigation ul {
     display: grid;
-    grid-template-columns: repeat(2, 50px);
+    grid-template-columns: repeat(2, 70px);
     justify-content: center;
     justify-items: center;
     gap: 50px 100px;
@@ -742,7 +742,7 @@ summary::-webkit-details-marker {
   }
 
   #navigation li {
-    width: 50px;
+    width: 70px;
     display: flex;
     justify-content: center;
     padding: 0;
