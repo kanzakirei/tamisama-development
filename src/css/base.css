@@ -13,6 +13,7 @@ html {
 
 body {
   font-family: APFont;
+  background-color: #f49fe3;
 }
 
 header {
@@ -45,7 +46,7 @@ main {
 }
 
 footer {
-  background-color: white;
+  background-color: #f49fe3;
 }
 
 footer p {
@@ -74,10 +75,36 @@ div.left {
 }
 
 .line {
-  width: 100%;
+  position: relative;
+  width: 86%;
+  max-width: 1000px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #333, transparent);
-  margin: 2vw 0;
+  margin: 4vw auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.85) 20%,
+    #fff 45%,
+    transparent 47%,
+    transparent 53%,
+    #fff 55%,
+    rgba(255, 255, 255, 0.85) 80%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 6px #ff005b) drop-shadow(0 0 12px rgba(255, 0, 91, 0.7));
+}
+
+.line::before {
+  content: "\2665\FE0E";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: sans-serif;
+  color: #fff;
+  font-size: clamp(14px, 1.8vw, 22px);
+  line-height: 1;
+  text-shadow: 0 0 6px #ff005b, 0 0 14px #ff005b;
 }
 
 .horizontal li {
@@ -141,7 +168,7 @@ div.left {
 /* プロフィール・アバウト */
 .profile {
   position: relative;
-  display: inline-block;
+  display: block;
   width: 100%;
   margin: 0 auto;
   min-height: 100vh;
@@ -152,10 +179,84 @@ div.left {
 
 .about {
   position: relative;
-  display: inline-block;
+  display: block;
+  width: 100%;
+  margin: 60px auto 0;
+  padding: 2vw 0;
+  box-sizing: border-box;
+  background-color: rgba(255, 192, 232, 0.35);
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.28) 50%, transparent 50%);
+  background-size: 44px 44px;
+  border-top: 3px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 12px rgba(255, 0, 91, 0.45),
+    inset 0 0 18px rgba(255, 0, 91, 0.2);
+}
+
+.about::before,
+.about::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.about::before {
+  top: 6px;
+}
+
+.about::after {
+  bottom: 6px;
+}
+
+.profile + .about {
+  margin-top: 0;
+}
+
+/* STREAMセクション */
+.streamSection {
+  position: relative;
+  display: block;
   width: 100%;
   margin: 0 auto;
-  margin-top: 60px;
+  padding: clamp(48px, 6vw, 90px) 0;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.streamSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 192, 232, 0.35);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.28) 18%, transparent 19%),
+    radial-gradient(rgba(255, 255, 255, 0.28) 18%, transparent 19%);
+  background-size: 48px 48px;
+  background-position: 0 0, 24px 24px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black clamp(48px, 7vw, 100px),
+    black calc(100% - clamp(48px, 7vw, 100px)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black clamp(48px, 7vw, 100px),
+    black calc(100% - clamp(48px, 7vw, 100px)),
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
 .profile img,
