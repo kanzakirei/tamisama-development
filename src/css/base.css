@@ -1053,42 +1053,50 @@ footer .footerSocial img {
 /* 水平にふわふわ */
 .flyAnimationX {
   animation-name: floating-x;
-  animation-duration: 3.2s;
+  animation-duration: var(--float-x-duration, 3.2s);
   animation-timing-function: ease-in-out;
-  animation-delay: calc(var(--delay) * 2.5s);
+  animation-delay: var(--float-x-delay, 0s);
   animation-iteration-count: infinite;
-  animation-direction: alternate-reverse;
+  animation-direction: var(--float-x-direction, alternate-reverse);
   animation-fill-mode: backwards;
 }
 
 @keyframes floating-x {
   0% {
-    transform: translateX(-7%) rotate(-3deg);
+    transform: translateX(var(--float-x-start, -12px)) rotate(var(--float-x-rotate-start, -5deg));
+  }
+
+  42% {
+    transform: translateX(var(--float-x-middle, 0px)) rotate(var(--float-x-rotate-middle, 0deg));
   }
 
   100% {
-    transform: translateX(7%) rotate(3deg);
+    transform: translateX(var(--float-x-end, 12px)) rotate(var(--float-x-rotate-end, 5deg));
   }
 }
 
 /* 垂直にふわふわ */
 .flyAnimationY {
   animation-name: floating-y;
-  animation-duration: 1.8s;
+  animation-duration: var(--float-y-duration, 1.8s);
   animation-timing-function: ease-in-out;
-  animation-delay: calc(var(--delay) * 1.0s);
+  animation-delay: var(--float-y-delay, 0s);
   animation-iteration-count: infinite;
-  animation-direction: alternate-reverse;
+  animation-direction: var(--float-y-direction, alternate-reverse);
   animation-fill-mode: backwards;
 }
 
 @keyframes floating-y {
   0% {
-    transform: translateY(-7%) rotate(-3deg);
+    transform: translateY(var(--float-y-start, -9px)) rotate(var(--float-y-rotate-start, -4deg));
+  }
+
+  58% {
+    transform: translateY(var(--float-y-middle, 0px)) rotate(var(--float-y-rotate-middle, 0deg));
   }
 
   100% {
-    transform: translateY(7%) rotate(3deg);
+    transform: translateY(var(--float-y-end, 9px)) rotate(var(--float-y-rotate-end, 4deg));
   }
 }
 
@@ -1135,10 +1143,8 @@ footer .footerSocial img {
   animation-fill-mode: forwards;
 }
 
-.topIcon1 .popUpAnimation.is-animated,
-.topIcon2 .popUpAnimation.is-animated,
-.topIcon3 .popUpAnimation.is-animated {
-  animation-delay: 2.0s;
+.topIcon .popUpAnimation.is-animated {
+  animation-delay: calc(0.9s + (var(--icon-delay, 0) * 0.12s));
 }
 
 @keyframes popIn {
@@ -1150,6 +1156,186 @@ footer .footerSocial img {
   100% {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+.topIcon {
+  position: absolute;
+  z-index: 2;
+  width: clamp(27px, 3.2vw, 42px);
+  aspect-ratio: 1;
+  opacity: 0.76;
+  pointer-events: none;
+}
+
+.topIcon1 {
+  --float-x-start: -8px;
+  --float-x-middle: 3px;
+  --float-x-end: 10px;
+  --float-x-rotate-start: -4deg;
+  --float-x-rotate-end: 6deg;
+  --float-x-duration: 5.4s;
+  --float-x-delay: -1.9s;
+  --float-x-direction: alternate;
+  --float-y-start: -7px;
+  --float-y-middle: 4px;
+  --float-y-end: 8px;
+  --float-y-rotate-start: -5deg;
+  --float-y-rotate-end: 4deg;
+  --float-y-duration: 3.6s;
+  --float-y-delay: -0.8s;
+  --float-y-direction: alternate-reverse;
+  --twinkle-duration: 4.8s;
+  --twinkle-delay: -2.1s;
+  --twinkle-start: 0.94;
+  --twinkle-end: 1.08;
+}
+
+.topIcon2 {
+  --float-x-start: -14px;
+  --float-x-middle: 6px;
+  --float-x-end: 10px;
+  --float-x-rotate-start: -7deg;
+  --float-x-rotate-end: 4deg;
+  --float-x-duration: 4.1s;
+  --float-x-delay: -2.4s;
+  --float-x-direction: alternate-reverse;
+  --float-y-start: -10px;
+  --float-y-middle: 7px;
+  --float-y-end: 12px;
+  --float-y-rotate-start: 5deg;
+  --float-y-rotate-end: -4deg;
+  --float-y-duration: 5.2s;
+  --float-y-delay: -3.1s;
+  --float-y-direction: alternate;
+  --twinkle-duration: 3.9s;
+  --twinkle-delay: -1.4s;
+  --twinkle-start: 0.9;
+  --twinkle-end: 1.06;
+}
+
+.topIcon3 {
+  --float-x-start: -11px;
+  --float-x-middle: -4px;
+  --float-x-end: 15px;
+  --float-x-rotate-start: -5deg;
+  --float-x-rotate-end: 7deg;
+  --float-x-duration: 6.1s;
+  --float-x-delay: -0.6s;
+  --float-x-direction: alternate;
+  --float-y-start: -13px;
+  --float-y-middle: 8px;
+  --float-y-end: 7px;
+  --float-y-rotate-start: -7deg;
+  --float-y-rotate-end: 5deg;
+  --float-y-duration: 3.3s;
+  --float-y-delay: -2.2s;
+  --float-y-direction: alternate-reverse;
+  --twinkle-duration: 5.5s;
+  --twinkle-delay: -3.2s;
+  --twinkle-start: 0.95;
+  --twinkle-end: 1.1;
+}
+
+.topIcon4 {
+  --float-x-start: -7px;
+  --float-x-middle: 6px;
+  --float-x-end: 12px;
+  --float-x-rotate-start: 6deg;
+  --float-x-rotate-end: -5deg;
+  --float-x-duration: 3.8s;
+  --float-x-delay: -2.8s;
+  --float-x-direction: alternate-reverse;
+  --float-y-start: -10px;
+  --float-y-middle: -4px;
+  --float-y-end: 6px;
+  --float-y-rotate-start: -4deg;
+  --float-y-rotate-end: 8deg;
+  --float-y-duration: 4.7s;
+  --float-y-delay: -1.3s;
+  --float-y-direction: alternate;
+  --twinkle-duration: 3.5s;
+  --twinkle-delay: -0.8s;
+  --twinkle-start: 0.92;
+  --twinkle-end: 1.07;
+}
+
+.topIcon5 {
+  --float-x-start: -15px;
+  --float-x-middle: 8px;
+  --float-x-end: 9px;
+  --float-x-rotate-start: -8deg;
+  --float-x-rotate-end: 5deg;
+  --float-x-duration: 4.9s;
+  --float-x-delay: -3.3s;
+  --float-x-direction: alternate;
+  --float-y-start: -6px;
+  --float-y-middle: -4px;
+  --float-y-end: 12px;
+  --float-y-rotate-start: 4deg;
+  --float-y-rotate-end: -7deg;
+  --float-y-duration: 2.9s;
+  --float-y-delay: -1.7s;
+  --float-y-direction: alternate;
+  --twinkle-duration: 4.3s;
+  --twinkle-delay: -2.6s;
+  --twinkle-start: 0.9;
+  --twinkle-end: 1.05;
+}
+
+.topIcon6 {
+  --float-x-start: -9px;
+  --float-x-middle: -5px;
+  --float-x-end: 14px;
+  --float-x-rotate-start: 5deg;
+  --float-x-rotate-end: -7deg;
+  --float-x-duration: 4.4s;
+  --float-x-delay: -1.5s;
+  --float-x-direction: alternate-reverse;
+  --float-y-start: -13px;
+  --float-y-middle: 5px;
+  --float-y-end: 9px;
+  --float-y-rotate-start: -6deg;
+  --float-y-rotate-end: 6deg;
+  --float-y-duration: 5.8s;
+  --float-y-delay: -2.7s;
+  --float-y-direction: alternate-reverse;
+  --twinkle-duration: 6.2s;
+  --twinkle-delay: -4.1s;
+  --twinkle-start: 0.95;
+  --twinkle-end: 1.08;
+}
+
+.iconTwinkle {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  animation: iconTwinkle var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+}
+
+@keyframes iconTwinkle {
+  from {
+    transform: scale(var(--twinkle-start, 0.94)) rotate(-5deg);
+  }
+
+  to {
+    transform: scale(var(--twinkle-end, 1.06)) rotate(5deg);
+  }
+}
+
+.topIconGraphic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgba(214, 107, 159, 0.32));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flyAnimationX,
+  .flyAnimationY,
+  .iconTwinkle {
+    animation: none;
   }
 }
 
@@ -1334,30 +1520,36 @@ footer .footerSocial img {
     transform: translateX(-50%) rotate(-5deg);
   }
 
-  /* トップアイコン */
-  .topIcon1,
-  .topIcon2,
-  .topIcon3 {
-    position: absolute;
-    z-index: 2;
-    width: 7%;
-    opacity: 0.78;
-    filter: brightness(1.35) saturate(0.75) drop-shadow(0 0 10px rgba(255, 190, 225, 0.9));
-  }
-
   .topIcon1 {
-    left: 13%;
-    top: 13%;
+    left: 22%;
+    top: 22%;
   }
 
   .topIcon2 {
-    left: 25%;
-    top: 75%;
+    left: 13%;
+    top: 78%;
   }
 
   .topIcon3 {
-    left: 85%;
-    top: 27%;
+    right: 11%;
+    top: 28%;
+  }
+
+  .topIcon4 {
+    left: 41%;
+    top: 15%;
+  }
+
+  .topIcon5 {
+    left: 31%;
+    top: 76%;
+    width: 33px;
+  }
+
+  .topIcon6 {
+    left: 49%;
+    top: 84%;
+    width: 31px;
   }
 
   /* アバウトキャラクター */
@@ -1522,33 +1714,40 @@ footer .footerSocial img {
       0 0 22px rgba(255, 0, 91, 0.2);
   }
 
-  /* トップアイコン */
-  .topIcon1,
-  .topIcon2,
-  .topIcon3 {
-    position: absolute;
-    z-index: 2;
-    width: clamp(42px, 13vw, 68px);
-    aspect-ratio: 1;
-    opacity: 0.68;
-    filter: brightness(1.45) saturate(0.6) drop-shadow(0 0 8px rgba(255, 190, 225, 0.7));
-    pointer-events: none;
+  .topIcon1 {
+    top: 18%;
+    left: 18%;
   }
 
-  .topIcon1 {
-    top: 12%;
-    left: 6%;
+  .topIcon {
+    opacity: 0.68;
   }
 
   .topIcon2 {
-    top: 35%;
-    right: 7%;
+    top: 33%;
+    right: 11%;
   }
 
   .topIcon3 {
     top: 83%;
-    left: 10%;
-    animation-delay: 0.75s;
+    left: 20%;
+  }
+
+  .topIcon4 {
+    top: 17%;
+    right: 30%;
+  }
+
+  .topIcon5 {
+    top: 44%;
+    left: 17%;
+    width: 24px;
+  }
+
+  .topIcon6 {
+    top: 49%;
+    right: 7%;
+    width: 22px;
   }
 
   .profile::after {
