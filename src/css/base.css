@@ -93,20 +93,9 @@ p {
 }
 
 /* ページ汎用 */
-h1.center,
-h2.center,
-h3.center,
 p.center,
 div.center {
   text-align: center;
-}
-
-h1.left,
-h2.left,
-h3.left,
-p.left,
-div.left {
-  text-align: left;
 }
 
 .line {
@@ -1002,76 +991,6 @@ footer .footerSocial img {
   border-color: #fff;
 }
 
-/* 記事 */
-.article {
-  width: min(90%, 900px);
-  padding: clamp(24px, 4vw, 48px);
-  margin: 0 auto;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 28px;
-  box-shadow: var(--shadow-soft);
-  box-sizing: border-box;
-}
-
-.article-title {
-  padding-bottom: 12px;
-  color: var(--color-accent-strong);
-  border-bottom: 1px solid var(--color-border);
-  clear: both;
-  margin: 0 0 18px;
-}
-
-.article-list {
-  margin: 0;
-  padding: 0;
-  list-style-type: none;
-}
-
-.article-list li {
-  border-bottom: 1px solid var(--color-border);
-  padding: 12px 0;
-  margin: 0;
-}
-
-.article-list li:last-child {
-  border-bottom: 0;
-}
-
-.article-list-date {
-  padding: 0 8px;
-  color: var(--color-muted);
-}
-
-details[open] summary {
-  border-bottom: 1px solid var(--color-border);
-  margin: 0 0 12px;
-}
-
-details summary::before {
-  content: "+";
-}
-
-details[open] summary::before {
-  content: "−";
-}
-
-summary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6em;
-  list-style: none;
-  text-align: center;
-  color: var(--color-accent-strong);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-summary::-webkit-details-marker {
-  display: none;
-}
-
 /* 画面サイズ別設定 */
 @media screen and (min-width: 955px) {
 
@@ -1111,8 +1030,7 @@ summary::-webkit-details-marker {
     object-fit: contain;
   }
 
-  #navigation li a,
-  #navigation li span {
+  #navigation li a {
     display: inline-block;
     text-decoration: none;
     font-size: 20px;
@@ -1122,8 +1040,7 @@ summary::-webkit-details-marker {
     transition: color 0.2s ease;
   }
 
-  #navigation li a:hover,
-  #navigation li span:hover {
+  #navigation li a:hover {
     color: var(--color-accent-strong);
   }
 
@@ -1254,8 +1171,7 @@ summary::-webkit-details-marker {
     margin: 50px auto 0;
   }
 
-  #navigation li a,
-  #navigation li span {
+  #navigation li a {
     display: inline-block;
     text-decoration: none;
     font-size: 20px;
