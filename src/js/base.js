@@ -61,6 +61,29 @@ function request(_endPoint, _json, _onSuccessed = null, _onErrored = null) {
 }
 
 function playAnimation() {
+  const scrollGuide = document.querySelector('.scrollGuide');
+  const topIcons = document.querySelectorAll(
+    '.topIcon1 .popUpAnimation, .topIcon2 .popUpAnimation, .topIcon3 .popUpAnimation'
+  );
+
+  if (scrollGuide && topIcons.length === 0) {
+    scrollGuide.classList.add('is-ready');
+  } else if (scrollGuide) {
+    let remainingIcons = topIcons.length;
+    const onIconAnimationEnd = (event) => {
+      if (event.animationName !== 'popIn') return;
+      event.currentTarget.removeEventListener('animationend', onIconAnimationEnd);
+      remainingIcons--;
+      if (remainingIcons === 0) {
+        scrollGuide.classList.add('is-ready');
+      }
+    };
+
+    topIcons.forEach((icon) => {
+      icon.addEventListener('animationend', onIconAnimationEnd);
+    });
+  }
+
   const targets = document.querySelectorAll(".playAnimation");
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
