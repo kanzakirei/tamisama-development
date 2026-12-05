@@ -1960,7 +1960,7 @@ footer .footerSocial img {
   }
 
   #navigation.fadeOut {
-    animation-duration: 0.26s;
+    animation-duration: 0.32s;
   }
 
   #navigation.fadeIn li {
@@ -1979,19 +1979,27 @@ footer .footerSocial img {
     animation-delay: 0.24s;
   }
 
+  #navigation.fadeIn li:nth-child(5) {
+    animation-delay: 0.32s;
+  }
+
   #navigation.fadeOut li {
     animation: mobileNavigationDismiss 0.18s ease-in both;
   }
 
   #navigation.fadeOut li:nth-child(1) {
-    animation-delay: 0.09s;
+    animation-delay: 0.12s;
   }
 
   #navigation.fadeOut li:nth-child(2) {
-    animation-delay: 0.06s;
+    animation-delay: 0.09s;
   }
 
   #navigation.fadeOut li:nth-child(3) {
+    animation-delay: 0.06s;
+  }
+
+  #navigation.fadeOut li:nth-child(4) {
     animation-delay: 0.03s;
   }
 
