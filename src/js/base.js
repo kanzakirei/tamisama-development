@@ -6,17 +6,22 @@ document.addEventListener('DOMContentLoaded', () => {
   window.scrollTo(0, 0);
 });
 
+const minimumLoadingDuration = 900;
+const loadingStartedAt = performance.now();
 let isLoaded = false;
 
 function finishLoading() {
   if (isLoaded) return;
   isLoaded = true;
-  const loading = document.getElementById("loading");
-  if (loading) {
-    loading.classList.add("fadeOut");
-  }
-  document.documentElement.style.overflow = "visible";
-  playAnimation();
+  const remainingTime = Math.max(0, minimumLoadingDuration - (performance.now() - loadingStartedAt));
+  window.setTimeout(() => {
+    const loading = document.getElementById("loading");
+    if (loading) {
+      loading.classList.add("fadeOut");
+    }
+    document.documentElement.style.overflow = "visible";
+    playAnimation();
+  }, remainingTime);
 }
 
 window.addEventListener('load', finishLoading);
