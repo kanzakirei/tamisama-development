@@ -408,8 +408,8 @@ div.center {
 
 .aboutBorderIconBottom {
   left: 7%;
-  bottom: -1.2rem;
-  transform: rotate(12deg);
+  bottom: 0;
+  transform: translateY(50%) rotate(12deg);
 }
 
 .streamSectionBorderIcon {
@@ -458,9 +458,9 @@ div.center {
 }
 
 .streamSectionBorderIconTop {
-  top: clamp(48px, 7vw, 100px);
+  top: 60px;
   right: 4%;
-  transform: rotate(12deg);
+  transform: translateY(calc(-50% + 6px)) rotate(12deg);
 }
 
 .streamSectionBorderIconBottom {
