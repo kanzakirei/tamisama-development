@@ -370,6 +370,11 @@ div.left {
   height: 100%;
 }
 
+.topCharacter img {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 97%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 97%, rgba(0, 0, 0, 0) 100%);
+}
+
 .about .aboutBorderIcon {
   position: absolute;
   z-index: 3;
@@ -1140,7 +1145,6 @@ summary::-webkit-details-marker {
 
   /* トップキャラクター */
   .topCharacter {
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 97%, rgba(0, 0, 0, 0) 100%);
     position: absolute;
     top: 50%;
     left: 50%;
