@@ -66,7 +66,7 @@ function createGalleryCard(entry) {
 
 function showGalleryLoadError(error) {
   console.error("Could not load the gallery CSV.", error);
-  galleryStatus.textContent = "ギャラリーを読み込めませんでした。設定ファイルを確認してください。";
+  galleryStatus.textContent = "ギャラリーの読み込みに失敗しました";
   galleryStatus.setAttribute("role", "alert");
   galleryStatus.hidden = false;
 }
