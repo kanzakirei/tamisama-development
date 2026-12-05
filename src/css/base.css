@@ -1841,14 +1841,3 @@ footer .footerSocial img {
     max-width: 100%;
   }
 }
-
-.heart-background {
-  position: absolute;
-  inset: 0;
-  background-image: url("../img/floating_blurry_heart_particles.svg");
-  background-position: center top;
-  background-size: 100% auto;
-  background-repeat: repeat-y;
-  pointer-events: none;
-  z-index: 0;
-}
