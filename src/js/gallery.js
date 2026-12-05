@@ -77,7 +77,7 @@ window.siteCsv.load(galleryGrid.dataset.galleryCsv)
     if (entries.length === 0) {
       throw new Error("Gallery CSV does not contain any gallery items.");
     }
-    galleryGrid.replaceChildren(...entries.map(createGalleryCard));
+    galleryGrid.replaceChildren(...entries.slice().reverse().map(createGalleryCard));
     galleryStatus.hidden = true;
   })
   .catch(showGalleryLoadError);

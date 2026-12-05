@@ -1,6 +1,13 @@
 document.documentElement.style.overflow = "hidden";
 
 document.addEventListener('DOMContentLoaded', () => {
+  setupIndexGallery().catch((error) => {
+    console.error('Index gallery preview could not be initialized.', error);
+    const errorMessage = document.querySelector('[data-index-gallery-error]');
+    if (errorMessage instanceof HTMLElement) {
+      errorMessage.hidden = false;
+    }
+  });
   setupStreamCarousel().catch((error) => {
     console.error('STREAM carousel could not be initialized.', error);
     const errorMessage = document.querySelector('[data-stream-error]');
@@ -12,6 +19,47 @@ document.addEventListener('DOMContentLoaded', () => {
   history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 });
+
+async function setupIndexGallery() {
+  const section = document.querySelector('[data-index-gallery]');
+  if (!section) return;
+
+  const previews = section.querySelector('[data-index-gallery-previews]');
+  if (!(previews instanceof HTMLElement)) {
+    throw new Error('Index gallery preview container is missing.');
+  }
+
+  const entries = await window.siteCsv.load(section.dataset.galleryCsv);
+  const latestEntries = entries.slice(-2).reverse();
+  if (latestEntries.length === 0) {
+    throw new Error('Gallery CSV does not contain any gallery items.');
+  }
+
+  const previewCards = latestEntries.map((entry) => {
+    if (!Object.prototype.hasOwnProperty.call(entry, 'title') || !Object.prototype.hasOwnProperty.call(entry, 'image')) {
+      throw new Error('Gallery CSV must include title and image columns.');
+    }
+
+    const title = entry.title.trim();
+    const imageName = entry.image.trim();
+    if (!title || !imageName || imageName === '.' || imageName === '..' || /[\\/]/.test(imageName)) {
+      throw new Error('Gallery entries must have a title and an image filename.');
+    }
+
+    const preview = document.createElement('div');
+    preview.className = 'indexGalleryPreview';
+
+    const image = document.createElement('img');
+    image.src = `img/gallery/${encodeURIComponent(imageName)}`;
+    image.alt = title;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    preview.appendChild(image);
+    return preview;
+  });
+
+  previews.replaceChildren(...previewCards);
+}
 
 const minimumLoadingDuration = 900;
 const loadingStartedAt = performance.now();
@@ -132,7 +180,8 @@ async function setupStreamCarousel() {
     throw new Error('STREAM carousel markup is incomplete.');
   }
 
-  const videos = await window.siteCsv.load(carousel.dataset.videoCsv);
+  const csvVideos = await window.siteCsv.load(carousel.dataset.videoCsv);
+  const videos = csvVideos.slice().reverse();
   if (videos.length === 0) {
     throw new Error('Video CSV does not contain any clips.');
   }
