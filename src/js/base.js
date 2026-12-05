@@ -87,6 +87,7 @@ function playAnimation() {
 
     topIcons.forEach((icon) => {
       icon.addEventListener('animationend', onIconAnimationEnd);
+      icon.classList.add('is-animated');
     });
   }
 
