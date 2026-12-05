@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 88">
+  <defs>
+    <linearGradient id="scrollLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d8c8eb" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#9c4775" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#d8c8eb" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#scrollLine)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 40h120c18 0 20-16 40-16M472 40H352c-18 0-20-16-40-16" stroke-width="2"/>
+    <path d="M28 48h82c16 0 18 13 34 13h42M452 48h-82c-16 0-18 13-34 13h-42" stroke-width="1.5"/>
+    <path d="m170 24 12 12-12 12-12-12Z M310 24l12 12-12 12-12-12Z" stroke="#d66b9f" stroke-width="1.5"/>
+    <path d="m24 31 5 9 10 2-10 2-5 9-5-9-10-2 10-2Z M456 31l5 9 10 2-10 2-5 9-5-9-10-2 10-2Z" stroke="#9c4775" stroke-width="1.5"/>
+  </g>
+  <text x="240" y="41" text-anchor="middle" fill="#754064" font-family="Yu Gothic UI, sans-serif" font-size="22" font-weight="700" letter-spacing="4">SCROLL</text>
+  <path d="m232 56 8 8 8-8" fill="none" stroke="#9c4775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
