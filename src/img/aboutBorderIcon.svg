@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="heartFill" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fff0fa"/>
+      <stop offset="45%" stop-color="#ff70c8"/>
+      <stop offset="100%" stop-color="#d91b82"/>
+    </linearGradient>
+    <linearGradient id="gemFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffd4ef"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 112 22 73C-3 49 14 17 39 19c12 1 21 9 25 21 5-12 14-20 26-21 25-2 42 30 17 54Z"
+        fill="url(#heartFill)" stroke="#4b1559" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M64 98 32 69C14 52 27 31 42 32c10 0 17 8 22 20 5-12 12-20 22-20 15-1 28 20 10 37Z"
+        fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".8"/>
+  <path d="m64 48 7 11 13 3-9 9 2 13-13-6-12 6 2-13-10-9 14-3Z"
+        fill="url(#gemFill)" stroke="#9e176a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m18 18 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"
+        fill="#fff" stroke="#d91b82" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="107" cy="91" r="5" fill="#fff" stroke="#d91b82" stroke-width="2"/>
+</svg>
