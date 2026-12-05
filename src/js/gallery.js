@@ -38,14 +38,12 @@ function createGalleryCard(entry) {
   }
 
   const imageUrl = `img/gallery/${encodeURIComponent(imageName)}`;
-  const card = document.createElement("a");
+  const card = document.createElement("button");
+  card.type = "button";
   card.className = "galleryCard";
   card.dataset.galleryItem = "";
   card.dataset.date = entry.date;
   card.dataset.createdBy = entry.created_by;
-  card.href = imageUrl;
-  card.target = "_blank";
-  card.rel = "noopener";
 
   const visual = document.createElement("span");
   visual.className = "galleryCardVisual";
@@ -55,6 +53,7 @@ function createGalleryCard(entry) {
   image.alt = title;
   image.loading = "lazy";
   image.decoding = "async";
+  image.draggable = false;
   visual.appendChild(image);
 
   const caption = document.createElement("span");
@@ -85,7 +84,7 @@ window.siteCsv.load(galleryGrid.dataset.galleryCsv)
 galleryGrid.addEventListener("click", (event) => {
   if (!(event.target instanceof Element)) return;
   const item = event.target.closest("[data-gallery-item]");
-  if (!(item instanceof HTMLAnchorElement) || !galleryGrid.contains(item)) return;
+  if (!(item instanceof HTMLButtonElement) || !galleryGrid.contains(item)) return;
 
   event.preventDefault();
   const image = item.querySelector("img");
@@ -94,7 +93,7 @@ galleryGrid.addEventListener("click", (event) => {
     throw new Error("Gallery item is missing its image or caption.");
   }
 
-  galleryDialogImage.src = item.href;
+  galleryDialogImage.src = image.src;
   galleryDialogImage.alt = image.alt;
   galleryDialogTitle.textContent = caption.textContent.trim();
   galleryDialogDate.textContent = item.dataset.date || "---";

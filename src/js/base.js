@@ -1,5 +1,17 @@
 document.documentElement.style.overflow = "hidden";
 
+document.addEventListener('contextmenu', (event) => {
+  if (event.target instanceof HTMLImageElement) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener('dragstart', (event) => {
+  if (event.target instanceof HTMLImageElement) {
+    event.preventDefault();
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   setupIndexGallery().catch((error) => {
     console.error('Index gallery preview could not be initialized.', error);
