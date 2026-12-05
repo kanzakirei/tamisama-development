@@ -1603,51 +1603,197 @@ footer .footerSocial img {
     right: 0;
     width: 100%;
     top: 0;
-    padding-top: 50px;
     height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 18px 18px;
     text-align: center;
     visibility: hidden;
     opacity: 0;
-    background-color: rgba(77, 58, 73, 0.42);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background-color: rgba(54, 35, 57, 0.76);
+    background-image:
+      radial-gradient(ellipse at 50% 34%, rgba(255, 224, 242, 0.2), transparent 42%),
+      radial-gradient(circle at 12% 88%, rgba(216, 127, 183, 0.2), transparent 36%),
+      radial-gradient(circle at 92% 14%, rgba(210, 172, 226, 0.18), transparent 32%);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
     z-index: 800;
+  }
+
+  #navigation::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(255, 241, 250, 0.32);
+    border-radius: 28px;
+    box-shadow:
+      inset 0 0 32px rgba(255, 226, 244, 0.08),
+      0 0 26px rgba(224, 151, 199, 0.14);
+    pointer-events: none;
   }
 
   #navigation ul {
     display: grid;
-    grid-template-columns: repeat(2, 70px);
+    grid-template-columns: repeat(2, 84px);
     justify-content: center;
     justify-items: center;
-    gap: 50px 100px;
-    width: fit-content;
+    gap: clamp(24px, 5vh, 42px) clamp(36px, 12vw, 72px);
+    width: auto;
     padding: 0;
-    margin: 0 auto;
+    margin: 0;
     box-sizing: border-box;
+    position: relative;
+    z-index: 1;
   }
 
   #navigation li img {
     display: block;
-    width: 70px;
-    height: 70px;
+    width: 66px;
+    height: 66px;
     object-fit: contain;
+    filter:
+      saturate(1.08)
+      brightness(1.06)
+      drop-shadow(0 2px 6px rgba(55, 24, 55, 0.28))
+      drop-shadow(0 0 10px rgba(255, 219, 241, 0.34));
+    transition: transform 0.35s ease, filter 0.35s ease;
   }
 
   #navigation li {
-    width: 70px;
+    position: relative;
+    width: 84px;
+    height: 84px;
     display: flex;
     justify-content: center;
+    align-items: center;
     padding: 0;
-    margin: 50px auto 0;
+    margin: 0 auto;
+    border: 1px solid rgba(255, 241, 250, 0.48);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 224, 242, 0.44));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.48),
+      0 9px 24px rgba(32, 13, 37, 0.24);
+    backdrop-filter: blur(8px);
+    transition: transform 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+  }
+
+  #navigation li::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    pointer-events: none;
   }
 
   #navigation li a {
-    display: inline-block;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 7px;
+    box-sizing: border-box;
+    border-radius: inherit;
     text-decoration: none;
     font-size: 20px;
     font-weight: bold;
     letter-spacing: normal;
     color: white;
+  }
+
+  #navigation.fadeIn {
+    animation-duration: 0.46s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #navigation.fadeOut {
+    animation-duration: 0.26s;
+  }
+
+  #navigation.fadeIn li {
+    animation: mobileNavigationReveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  #navigation.fadeIn li:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  #navigation.fadeIn li:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  #navigation.fadeIn li:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  #navigation.fadeOut li {
+    animation: mobileNavigationDismiss 0.18s ease-in both;
+  }
+
+  #navigation.fadeOut li:nth-child(1) {
+    animation-delay: 0.09s;
+  }
+
+  #navigation.fadeOut li:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+
+  #navigation.fadeOut li:nth-child(3) {
+    animation-delay: 0.03s;
+  }
+
+  @keyframes mobileNavigationReveal {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.82);
+      filter: blur(5px);
+    }
+
+    72% {
+      opacity: 1;
+      transform: translateY(-3px) scale(1.04);
+      filter: blur(0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes mobileNavigationDismiss {
+    to {
+      opacity: 0;
+      transform: translateY(8px) scale(0.94);
+      filter: blur(3px);
+    }
+  }
+
+  @media (hover: hover) {
+    #navigation li:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 235, 248, 0.82);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.58),
+        0 12px 30px rgba(32, 13, 37, 0.3),
+        0 0 18px rgba(255, 211, 237, 0.24);
+    }
+
+    #navigation li:hover img {
+      transform: scale(1.08);
+      filter:
+        saturate(1.12)
+        brightness(1.1)
+        drop-shadow(0 2px 6px rgba(55, 24, 55, 0.28))
+        drop-shadow(0 0 14px rgba(255, 219, 241, 0.5));
+    }
   }
 
   /* ナビゲーションボタン */
@@ -1669,7 +1815,7 @@ footer .footerSocial img {
     height: 3px;
     border-radius: 2px;
     width: 30px;
-    box-shadow: 0 0 2px;
+    box-shadow: 0 0 6px rgba(117, 64, 100, 0.3);
   }
 
   .navigationButton span:nth-of-type(1) {
@@ -1704,6 +1850,28 @@ footer .footerSocial img {
     left: 15px;
     transform: translateY(-6px) rotate(-45deg);
     width: 30px;
+  }
+
+  .navigationButton.active span:nth-of-type(1),
+  .navigationButton.active span:nth-of-type(3) {
+    background-color: var(--color-accent-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #navigation.fadeIn,
+    #navigation.fadeOut {
+      animation-duration: 0.01ms;
+    }
+
+    #navigation.fadeIn li,
+    #navigation.fadeOut li,
+    #navigation li,
+    #navigation li img,
+    .navigationButton,
+    .navigationButton span {
+      animation: none;
+      transition: none;
+    }
   }
 
   /* スクロールガイド */
