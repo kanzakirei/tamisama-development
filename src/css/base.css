@@ -563,6 +563,10 @@ div.center {
   z-index: 1;
 }
 
+#navigation li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .errorPage {
   display: flex;
   flex-direction: column;
@@ -602,6 +606,243 @@ div.center {
   width: 100%;
   height: 100%;
   margin: 6% 0;
+}
+
+.galleryPage .content {
+  padding-top: clamp(76px, 9vw, 112px);
+  padding-bottom: clamp(48px, 7vw, 88px);
+}
+
+.galleryStatus {
+  margin: 0 0 24px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.galleryStatus[hidden],
+.streamError[hidden],
+.streamControls[hidden] {
+  display: none;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(28px, 4vw, 48px);
+  gap: clamp(18px, 2.4vw, 32px);
+}
+
+.galleryCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-ink);
+  text-decoration: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: clamp(16px, 2vw, 24px);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.galleryCard:focus-visible {
+  outline: 3px solid rgba(214, 107, 159, 0.55);
+  outline-offset: 4px;
+}
+
+.galleryCardVisual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: clamp(10px, 1.5vw, 18px);
+  overflow: hidden;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.96), transparent 62%),
+    linear-gradient(135deg, #fffafd, #f5e7f2);
+}
+
+.galleryCardVisual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(104, 51, 82, 0.14));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.galleryCardCaption {
+  display: block;
+  padding: 13px 12px 16px;
+  color: var(--color-accent-strong);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .galleryCard:hover {
+    border-color: rgba(214, 107, 159, 0.42);
+    box-shadow: 0 18px 38px rgba(104, 51, 82, 0.2);
+  }
+
+  .galleryCard:hover .galleryCardVisual img {
+    transform: scale(1.045);
+    filter: drop-shadow(0 9px 16px rgba(104, 51, 82, 0.2));
+  }
+}
+
+.galleryDialog {
+  position: fixed;
+  inset: 0;
+  width: min(90vw, 880px);
+  max-width: min(90vw, 880px);
+  max-height: 88vh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--color-ink);
+  background: linear-gradient(145deg, #fffafd, #f8eaf4);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 24px;
+  box-shadow: 0 24px 80px rgba(43, 18, 45, 0.38);
+}
+
+.galleryDialog::backdrop {
+  background: rgba(43, 24, 45, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.galleryDialogLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+  align-items: center;
+}
+
+.galleryDialogVisual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  height: min(68vh, 620px);
+  place-items: center;
+  padding: clamp(16px, 3vw, 32px);
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.98), transparent 62%),
+    linear-gradient(135deg, #fffafd, #f1e2f0);
+}
+
+.galleryDialogImage {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(104, 51, 82, 0.18));
+}
+
+.galleryDialogInfo {
+  align-self: center;
+  padding: 40px 30px;
+}
+
+.galleryDialogInfo h2 {
+  padding-right: 28px;
+  margin-bottom: 24px;
+  color: var(--color-accent-strong);
+  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+  line-height: 1.4;
+}
+
+.galleryDialogInfo dl {
+  display: grid;
+  gap: 16px;
+}
+
+.galleryDialogInfo dl > div {
+  display: grid;
+  grid-template-columns: minmax(6.5em, auto) minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.galleryDialogInfo dt {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.galleryDialogInfo dd {
+  overflow-wrap: anywhere;
+}
+
+.galleryDialogClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: var(--color-accent-strong);
+  font-size: 28px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(104, 51, 82, 0.14);
+  cursor: pointer;
+}
+
+.galleryDialogClose:focus-visible {
+  outline: 3px solid rgba(214, 107, 159, 0.55);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .galleryDialog {
+    width: 92vw;
+    max-width: 520px;
+    max-height: 88vh;
+    border-radius: 20px;
+  }
+
+  .galleryDialogLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .galleryDialogVisual {
+    width: 100%;
+    height: min(44vh, 340px);
+  }
+
+  .galleryDialogInfo {
+    padding: 20px 24px 24px;
+  }
+
+  .galleryDialogInfo h2 {
+    margin-bottom: 16px;
+  }
+
+  .galleryDialogInfo dl {
+    gap: 12px;
+  }
+
+  .galleryDialogInfo dl > div {
+    padding-bottom: 8px;
+  }
+
+  .galleryDialogClose {
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+  }
 }
 
 .iframeContent {
@@ -651,6 +892,12 @@ div.center {
   justify-content: center;
   gap: clamp(16px, 2vw, 24px);
   margin: clamp(16px, 2vw, 24px) auto 0;
+}
+
+.streamError {
+  margin-top: 20px;
+  color: var(--color-muted);
+  text-align: center;
 }
 
 .streamArrow {
@@ -1472,7 +1719,7 @@ footer .footerSocial img {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 100px;
+    gap: clamp(56px, 7vw, 100px);
     list-style: none;
     height: 60px;
     padding: 0;
@@ -1990,6 +2237,27 @@ footer .footerSocial img {
   .content {
     width: 92%;
     padding: 32px 0;
+  }
+
+  .galleryPage .content {
+    padding-top: 76px;
+    padding-bottom: 48px;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .galleryCard:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 16px) / 2);
+    justify-self: center;
+  }
+
+  .galleryCardCaption {
+    padding: 10px 8px 12px;
+    font-size: 0.9rem;
   }
 
   .snsPanel {

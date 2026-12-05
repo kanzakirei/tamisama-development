@@ -1,0 +1,51 @@
+<!--include common/base.html-->
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <title>TAMISAMA OFFICIAL GALLERY</title>
+  <meta name="description" content="たみ様のビジュアルや配信スタンプをまとめたギャラリーです。">
+  <link type="text/css" rel="stylesheet" href="css/base.css">
+  <script src="js/gallery.js" defer></script>
+</head>
+
+<body>
+  <header>
+  </header>
+  <main>
+    <section class="galleryPage">
+      <div class="content">
+        <div class="titleText neonText center">
+          <p class="splitTextAnimation playAnimation">GALLERY</p>
+        </div>
+        <p class="galleryStatus" data-gallery-status role="status">ギャラリーを読み込み中...</p>
+        <div class="galleryGrid" data-gallery-grid data-gallery-csv="js/data/gallery.csv"></div>
+      </div>
+    </section>
+  </main>
+  <dialog class="galleryDialog" data-gallery-dialog aria-labelledby="galleryDialogTitle">
+    <button class="galleryDialogClose" type="button" data-gallery-dialog-close aria-label="閉じる">×</button>
+    <div class="galleryDialogLayout">
+      <div class="galleryDialogVisual">
+        <img class="galleryDialogImage" data-gallery-dialog-image alt="">
+      </div>
+      <div class="galleryDialogInfo">
+        <h2 id="galleryDialogTitle" data-gallery-dialog-title></h2>
+        <dl>
+          <div>
+            <dt>Date</dt>
+            <dd><span data-gallery-dialog-date>---</span></dd>
+          </div>
+          <div>
+            <dt>Created by</dt>
+            <dd data-gallery-dialog-author>---</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+  <footer>
+  </footer>
+</body>
+
+</html>
