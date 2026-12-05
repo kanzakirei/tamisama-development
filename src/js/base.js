@@ -1,6 +1,7 @@
 document.documentElement.style.overflow = "hidden";
 
 document.addEventListener('DOMContentLoaded', () => {
+  setupStreamCarousel();
   setupSplitTextAnimation();
   history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
@@ -102,6 +103,59 @@ function playAnimation() {
   });
 
   targets.forEach((target) => observer.observe(target));
+}
+
+function setupStreamCarousel() {
+  const carousel = document.querySelector('[data-stream-carousel]');
+  if (!carousel) return;
+
+  const track = carousel.querySelector('[data-stream-track]');
+  const slides = Array.from(carousel.querySelectorAll('[data-stream-slide]'));
+  const previousButton = carousel.querySelector('[data-stream-previous]');
+  const nextButton = carousel.querySelector('[data-stream-next]');
+  const currentLabel = carousel.querySelector('[data-stream-current]');
+  const totalLabel = carousel.querySelector('[data-stream-total]');
+  const frames = slides.map((slide) => slide.querySelector('iframe'));
+
+  if (
+    !(track instanceof HTMLElement) ||
+    slides.length < 2 ||
+    !(previousButton instanceof HTMLButtonElement) ||
+    !(nextButton instanceof HTMLButtonElement) ||
+    !(currentLabel instanceof HTMLElement) ||
+    !(totalLabel instanceof HTMLElement) ||
+    frames.some((frame) => !(frame instanceof HTMLIFrameElement) || !frame.dataset.src)
+  ) {
+    console.error('STREAM carousel markup is incomplete.');
+    return;
+  }
+
+  let currentIndex = -1;
+
+  const showSlide = (nextIndex) => {
+    const newIndex = (nextIndex + slides.length) % slides.length;
+    if (currentIndex >= 0) {
+      frames[currentIndex].src = 'about:blank';
+    }
+
+    currentIndex = newIndex;
+    frames[currentIndex].src = frames[currentIndex].dataset.src;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+    slides.forEach((slide, index) => {
+      const isActive = index === currentIndex;
+      slide.setAttribute('aria-hidden', String(!isActive));
+      slide.toggleAttribute('inert', !isActive);
+      slide.setAttribute('aria-label', `動画 ${index + 1} / ${slides.length}`);
+    });
+
+    currentLabel.textContent = String(currentIndex + 1).padStart(2, '0');
+    totalLabel.textContent = String(slides.length).padStart(2, '0');
+  };
+
+  previousButton.addEventListener('click', () => showSlide(currentIndex - 1));
+  nextButton.addEventListener('click', () => showSlide(currentIndex + 1));
+  showSlide(0);
 }
 
 function onClickedContactButton() {

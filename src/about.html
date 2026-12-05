@@ -46,14 +46,33 @@
         <div class="titleText neonText center">
           <p class="splitTextAnimation playAnimation">STREAM</p>
         </div>
-        <div class="iframeContent neonFrame imageAnimation playAnimation">
-          <iframe src="https://clips.twitch.tv/embed?clip=RelievedMoldyNuggetsAsianGlow-O9bWhseZq6YqKOIR&parent=tamisama.ik-aqua.workers.dev" frameborder="0" allowfullscreen="true" scrolling="no"></iframe>
-        </div>
-        <div class="iframeContent neonFrame imageAnimation playAnimation">
-          <iframe src="https://clips.twitch.tv/embed?clip=DiligentShyHornetMingLee-89bo7usR5SCsMAhs&parent=tamisama.ik-aqua.workers.dev" frameborder="0" allowfullscreen="true" scrolling="no"></iframe>
-        </div>
-        <div class="iframeContent neonFrame imageAnimation playAnimation">
-          <iframe src="https://clips.twitch.tv/embed?clip=UgliestSavageJalapenoPanicBasket-n8Jl8xzkqHJqopZj&parent=tamisama.ik-aqua.workers.dev" frameborder="0" allowfullscreen="true" scrolling="no"></iframe>
+        <div class="streamCarousel imageAnimation playAnimation" data-stream-carousel role="region" aria-label="配信クリップ">
+          <div class="streamViewport">
+            <div class="streamTrack" data-stream-track>
+              <div class="iframeContent neonFrame streamSlide" data-stream-slide role="group" aria-label="動画 1" aria-hidden="false">
+                <iframe data-src="https://clips.twitch.tv/embed?clip=RelievedMoldyNuggetsAsianGlow-O9bWhseZq6YqKOIR&parent=tamisama.ik-aqua.workers.dev" title="Twitchの切り抜き 1" frameborder="0" allowfullscreen="true" scrolling="no" loading="lazy"></iframe>
+              </div>
+              <div class="iframeContent neonFrame streamSlide" data-stream-slide role="group" aria-label="動画 2" aria-hidden="true" inert>
+                <iframe data-src="https://clips.twitch.tv/embed?clip=DiligentShyHornetMingLee-89bo7usR5SCsMAhs&parent=tamisama.ik-aqua.workers.dev" title="Twitchの切り抜き 2" frameborder="0" allowfullscreen="true" scrolling="no" loading="lazy"></iframe>
+              </div>
+              <div class="iframeContent neonFrame streamSlide" data-stream-slide role="group" aria-label="動画 3" aria-hidden="true" inert>
+                <iframe data-src="https://clips.twitch.tv/embed?clip=UgliestSavageJalapenoPanicBasket-n8Jl8xzkqHJqopZj&parent=tamisama.ik-aqua.workers.dev" title="Twitchの切り抜き 3" frameborder="0" allowfullscreen="true" scrolling="no" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+          <div class="streamControls">
+            <button class="streamArrow streamArrow--previous" type="button" data-stream-previous aria-label="前の動画">
+              <span class="streamArrowIcon" aria-hidden="true"></span>
+            </button>
+            <p class="streamCounter" aria-live="polite" aria-atomic="true">
+              <span data-stream-current>01</span>
+              <span aria-hidden="true">/</span>
+              <span data-stream-total>03</span>
+            </p>
+            <button class="streamArrow streamArrow--next" type="button" data-stream-next aria-label="次の動画">
+              <span class="streamArrowIcon" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
       </div>
       <img class="streamSectionBorderIcon streamSectionBorderIconTop" src="img/streamBorderIcon.svg" alt="" aria-hidden="true">

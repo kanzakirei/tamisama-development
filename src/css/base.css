@@ -590,9 +590,121 @@ div.center {
   border: 1px solid rgba(255, 255, 255, 0.9);
 }
 
+.streamCarousel {
+  width: 80%;
+  margin: 0 auto;
+}
+
+.streamViewport {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 24px);
+  background: #211821;
+}
+
+.streamTrack {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 0.75, 0.22, 1);
+}
+
+.streamSlide.iframeContent {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  aspect-ratio: auto;
+  scale: 1;
+}
+
+.streamSlide iframe {
+  display: block;
+  border: 0;
+}
+
+.streamControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 24px);
+  margin: clamp(16px, 2vw, 24px) auto 0;
+}
+
+.streamArrow {
+  display: grid;
+  width: clamp(42px, 4vw, 50px);
+  height: clamp(42px, 4vw, 50px);
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-accent-strong);
+  background: var(--color-surface);
+  box-shadow: 0 6px 18px rgba(104, 51, 82, 0.12);
+  cursor: pointer;
+  transition: translate 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.streamArrow:hover {
+  translate: 0 -2px;
+  color: #fff;
+  background: var(--color-accent-strong);
+  box-shadow: 0 9px 22px rgba(156, 71, 117, 0.24);
+}
+
+.streamArrow:focus-visible {
+  outline: 3px solid rgba(214, 107, 159, 0.36);
+  outline-offset: 3px;
+}
+
+.streamArrowIcon {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.streamArrow--previous .streamArrowIcon {
+  transform: rotate(135deg);
+}
+
+.streamCounter {
+  display: flex;
+  min-width: 5ch;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--color-muted);
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.streamCounter [data-stream-current] {
+  color: var(--color-accent-strong);
+}
+
 .content iframe {
   width: 100%;
   height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streamTrack {
+    transition: none;
+  }
+
+  .streamArrow {
+    transition: none;
+  }
+
+  .streamArrow:hover {
+    translate: 0;
+  }
 }
 
 /* フッター */
