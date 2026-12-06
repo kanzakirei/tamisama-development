@@ -690,15 +690,6 @@ div.center {
   transition: transform 0.4s ease, filter 0.4s ease;
 }
 
-.galleryCardCaption {
-  display: block;
-  padding: 13px 12px 16px;
-  color: var(--color-accent-strong);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-align: center;
-}
-
 @media (hover: hover) {
   .galleryCard:hover {
     border-color: rgba(214, 107, 159, 0.42);
@@ -765,14 +756,6 @@ div.center {
 .galleryDialogInfo {
   align-self: center;
   padding: 40px 30px;
-}
-
-.galleryDialogInfo h2 {
-  padding-right: 28px;
-  margin-bottom: 24px;
-  color: var(--color-accent-strong);
-  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
-  line-height: 1.4;
 }
 
 .galleryDialogInfo dl {
@@ -852,10 +835,6 @@ div.center {
 
   .galleryDialogInfo {
     padding: 20px 24px 24px;
-  }
-
-  .galleryDialogInfo h2 {
-    margin-bottom: 16px;
   }
 
   .galleryDialogInfo dl {
@@ -2455,11 +2434,6 @@ footer .footerSocial img {
     grid-column: 1 / -1;
     width: calc((100% - 16px) / 2);
     justify-self: center;
-  }
-
-  .galleryCardCaption {
-    padding: 10px 8px 12px;
-    font-size: 0.9rem;
   }
 
   .snsPanel {

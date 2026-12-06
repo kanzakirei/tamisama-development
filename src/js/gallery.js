@@ -11,7 +11,6 @@ if (
 }
 
 const galleryDialogImage = galleryDialog.querySelector("[data-gallery-dialog-image]");
-const galleryDialogTitle = galleryDialog.querySelector("[data-gallery-dialog-title]");
 const galleryDialogDate = galleryDialog.querySelector("[data-gallery-dialog-date]");
 const galleryDialogAuthor = galleryDialog.querySelector("[data-gallery-dialog-author]");
 const galleryDialogAuthorLink = galleryDialog.querySelector("[data-gallery-dialog-author-link]");
@@ -19,7 +18,6 @@ const galleryDialogClose = galleryDialog.querySelector("[data-gallery-dialog-clo
 
 if (
   !(galleryDialogImage instanceof HTMLImageElement) ||
-  !(galleryDialogTitle instanceof HTMLElement) ||
   !(galleryDialogDate instanceof HTMLElement) ||
   !(galleryDialogAuthor instanceof HTMLElement) ||
   !(galleryDialogAuthorLink instanceof HTMLAnchorElement) ||
@@ -29,16 +27,15 @@ if (
 }
 
 function createGalleryCard(entry) {
-  if (!["title", "image", "date", "created_by", "created_by_url"].every((field) => Object.prototype.hasOwnProperty.call(entry, field))) {
-    throw new Error("Gallery CSV must include title, image, date, created_by, and created_by_url columns.");
+  if (!["image", "date", "created_by", "created_by_url"].every((field) => Object.prototype.hasOwnProperty.call(entry, field))) {
+    throw new Error("Gallery CSV must include image, date, created_by, and created_by_url columns.");
   }
 
-  const title = entry.title.trim();
   const imageName = entry.image.trim();
   const createdBy = entry.created_by.trim();
   const createdByUrl = entry.created_by_url.trim();
-  if (!title || !imageName || imageName === "." || imageName === ".." || /[\\/]/.test(imageName)) {
-    throw new Error("Gallery CSV entries require a title and an image filename.");
+  if (!imageName || imageName === "." || imageName === ".." || /[\\/]/.test(imageName)) {
+    throw new Error("Gallery CSV entries require an image filename.");
   }
   if (createdByUrl && !createdBy) {
     throw new Error("Gallery creator links require a creator name.");
@@ -62,6 +59,7 @@ function createGalleryCard(entry) {
   const card = document.createElement("button");
   card.type = "button";
   card.className = "galleryCard";
+  card.setAttribute("aria-label", "ギャラリー画像を拡大表示");
   card.dataset.galleryItem = "";
   card.dataset.date = entry.date;
   card.dataset.createdBy = createdBy;
@@ -72,17 +70,13 @@ function createGalleryCard(entry) {
 
   const image = document.createElement("img");
   image.src = imageUrl;
-  image.alt = title;
+  image.alt = "";
   image.loading = "lazy";
   image.decoding = "async";
   image.draggable = false;
   visual.appendChild(image);
 
-  const caption = document.createElement("span");
-  caption.className = "galleryCardCaption";
-  caption.textContent = title;
-
-  card.append(visual, caption);
+  card.appendChild(visual);
   return card;
 }
 
@@ -110,14 +104,12 @@ galleryGrid.addEventListener("click", (event) => {
 
   event.preventDefault();
   const image = item.querySelector("img");
-  const caption = item.querySelector(".galleryCardCaption");
-  if (!(image instanceof HTMLImageElement) || !(caption instanceof HTMLElement)) {
-    throw new Error("Gallery item is missing its image or caption.");
+  if (!(image instanceof HTMLImageElement)) {
+    throw new Error("Gallery item is missing its image.");
   }
 
   galleryDialogImage.src = image.src;
   galleryDialogImage.alt = image.alt;
-  galleryDialogTitle.textContent = caption.textContent.trim();
   galleryDialogDate.textContent = item.dataset.date || "---";
   const createdBy = item.dataset.createdBy;
   const createdByUrl = item.dataset.createdByUrl;

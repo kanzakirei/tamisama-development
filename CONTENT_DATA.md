@@ -6,7 +6,6 @@ Edit `src/js/data/gallery.csv` to manage gallery cards. The required columns are
 
 | Column | Description |
 | --- | --- |
-| `title` | Card title and image alt text |
 | `image` | Image filename inside `src/img/gallery/` |
 | `date` | Date shown in the popup; leave empty to show `---` |
 | `created_by` | Creator shown in the popup; leave empty to show `---` |

@@ -48,14 +48,13 @@ async function setupIndexGallery() {
   }
 
   const previewCards = latestEntries.map((entry) => {
-    if (!Object.prototype.hasOwnProperty.call(entry, 'title') || !Object.prototype.hasOwnProperty.call(entry, 'image')) {
-      throw new Error('Gallery CSV must include title and image columns.');
+    if (!Object.prototype.hasOwnProperty.call(entry, 'image')) {
+      throw new Error('Gallery CSV must include an image column.');
     }
 
-    const title = entry.title.trim();
     const imageName = entry.image.trim();
-    if (!title || !imageName || imageName === '.' || imageName === '..' || /[\\/]/.test(imageName)) {
-      throw new Error('Gallery entries must have a title and an image filename.');
+    if (!imageName || imageName === '.' || imageName === '..' || /[\\/]/.test(imageName)) {
+      throw new Error('Gallery entries must have an image filename.');
     }
 
     const preview = document.createElement('div');
@@ -63,7 +62,7 @@ async function setupIndexGallery() {
 
     const image = document.createElement('img');
     image.src = `img/gallery/${encodeURIComponent(imageName)}`;
-    image.alt = title;
+    image.alt = '';
     image.loading = 'lazy';
     image.decoding = 'async';
     preview.appendChild(image);
