@@ -10,8 +10,9 @@ Edit `src/js/data/gallery.csv` to manage gallery cards. The required columns are
 | `image` | Image filename inside `src/img/gallery/` |
 | `date` | Date shown in the popup; leave empty to show `---` |
 | `created_by` | Creator shown in the popup; leave empty to show `---` |
+| `created_by_url` | Optional absolute HTTP(S) link for the creator; leave empty to show the creator name without a link |
 
-Use one row per item. Put the newest item last in the CSV; the gallery page lists newest first, and the index preview uses the last row. Quote values containing commas and double embedded quotes.
+Use one row per item. A creator URL requires a creator name. Put the newest item last in the CSV; the gallery page lists newest first, and the index preview uses the last row. Quote values containing commas and double embedded quotes.
 
 ## Videos
 

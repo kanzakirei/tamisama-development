@@ -797,6 +797,18 @@ div.center {
   overflow-wrap: anywhere;
 }
 
+.galleryDialogInfo dd a {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-decoration-color: rgba(156, 71, 117, 0.45);
+  text-underline-offset: 0.18em;
+}
+
+.galleryDialogInfo dd a:hover,
+.galleryDialogInfo dd a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
 .galleryDialogClose {
   position: absolute;
   top: 12px;

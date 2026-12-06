@@ -14,6 +14,7 @@ const galleryDialogImage = galleryDialog.querySelector("[data-gallery-dialog-ima
 const galleryDialogTitle = galleryDialog.querySelector("[data-gallery-dialog-title]");
 const galleryDialogDate = galleryDialog.querySelector("[data-gallery-dialog-date]");
 const galleryDialogAuthor = galleryDialog.querySelector("[data-gallery-dialog-author]");
+const galleryDialogAuthorLink = galleryDialog.querySelector("[data-gallery-dialog-author-link]");
 const galleryDialogClose = galleryDialog.querySelector("[data-gallery-dialog-close]");
 
 if (
@@ -21,20 +22,40 @@ if (
   !(galleryDialogTitle instanceof HTMLElement) ||
   !(galleryDialogDate instanceof HTMLElement) ||
   !(galleryDialogAuthor instanceof HTMLElement) ||
+  !(galleryDialogAuthorLink instanceof HTMLAnchorElement) ||
   !(galleryDialogClose instanceof HTMLButtonElement)
 ) {
   throw new Error("Gallery dialog content is incomplete.");
 }
 
 function createGalleryCard(entry) {
-  if (!["title", "image", "date", "created_by"].every((field) => Object.prototype.hasOwnProperty.call(entry, field))) {
-    throw new Error("Gallery CSV must include title, image, date, and created_by columns.");
+  if (!["title", "image", "date", "created_by", "created_by_url"].every((field) => Object.prototype.hasOwnProperty.call(entry, field))) {
+    throw new Error("Gallery CSV must include title, image, date, created_by, and created_by_url columns.");
   }
 
   const title = entry.title.trim();
   const imageName = entry.image.trim();
+  const createdBy = entry.created_by.trim();
+  const createdByUrl = entry.created_by_url.trim();
   if (!title || !imageName || imageName === "." || imageName === ".." || /[\\/]/.test(imageName)) {
     throw new Error("Gallery CSV entries require a title and an image filename.");
+  }
+  if (createdByUrl && !createdBy) {
+    throw new Error("Gallery creator links require a creator name.");
+  }
+
+  let validatedCreatedByUrl = "";
+  if (createdByUrl) {
+    let url;
+    try {
+      url = new URL(createdByUrl);
+    } catch {
+      throw new Error("Gallery creator links must be absolute HTTP(S) URLs.");
+    }
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      throw new Error("Gallery creator links must use HTTP or HTTPS.");
+    }
+    validatedCreatedByUrl = url.href;
   }
 
   const imageUrl = `img/gallery/${encodeURIComponent(imageName)}`;
@@ -43,7 +64,8 @@ function createGalleryCard(entry) {
   card.className = "galleryCard";
   card.dataset.galleryItem = "";
   card.dataset.date = entry.date;
-  card.dataset.createdBy = entry.created_by;
+  card.dataset.createdBy = createdBy;
+  card.dataset.createdByUrl = validatedCreatedByUrl;
 
   const visual = document.createElement("span");
   visual.className = "galleryCardVisual";
@@ -97,7 +119,17 @@ galleryGrid.addEventListener("click", (event) => {
   galleryDialogImage.alt = image.alt;
   galleryDialogTitle.textContent = caption.textContent.trim();
   galleryDialogDate.textContent = item.dataset.date || "---";
-  galleryDialogAuthor.textContent = item.dataset.createdBy || "---";
+  const createdBy = item.dataset.createdBy;
+  const createdByUrl = item.dataset.createdByUrl;
+  galleryDialogAuthorLink.textContent = createdBy;
+  galleryDialogAuthorLink.hidden = !createdByUrl;
+  if (createdByUrl) {
+    galleryDialogAuthorLink.href = createdByUrl;
+  } else {
+    galleryDialogAuthorLink.removeAttribute("href");
+  }
+  galleryDialogAuthor.textContent = createdBy || "---";
+  galleryDialogAuthor.hidden = Boolean(createdByUrl);
   galleryDialog.showModal();
 });
 
