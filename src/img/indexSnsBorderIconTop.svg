@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="chatHeartFill" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fffafd"/>
+      <stop offset="100%" stop-color="#e7cbea"/>
+    </linearGradient>
+    <linearGradient id="chatHeartAccent" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#f8cce4"/>
+      <stop offset="100%" stop-color="#d66b9f"/>
+    </linearGradient>
+  </defs>
+  <path d="M19 24h90v62H65l-25 20V86H19Z" fill="url(#chatHeartFill)" stroke="#754064" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M64 70 43 51c-12-11-3-27 8-27 6 0 11 4 13 10 3-6 7-10 14-10 11 0 20 16 8 27Z" fill="url(#chatHeartAccent)" stroke="#9c4775" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M29 43h8M88 46h10M29 57h11" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <path d="m101 11 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" stroke="#d66b9f" stroke-width="2" stroke-linejoin="round"/>
+</svg>

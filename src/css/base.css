@@ -983,12 +983,111 @@ div.center {
   margin-top: 32px;
 }
 
+.content .indexGalleryBorderIcon {
+  position: absolute;
+  z-index: 3;
+  width: clamp(42px, 7vw, 84px);
+  height: auto;
+  margin: 0;
+  pointer-events: none;
+  filter: saturate(0.82) drop-shadow(0 0 7px rgba(156, 71, 117, 0.2));
+  animation: boundaryIconFloat 2.2s ease-in-out infinite alternate;
+}
+
+.indexGalleryBorderIconTop {
+  top: 40px;
+  right: 6%;
+  transform: translateY(-50%) rotate(12deg);
+}
+
+.content .indexGalleryBorderIconBottom {
+  bottom: 0;
+  left: 6%;
+  transform: translateY(50%) rotate(-12deg);
+  animation: indexGalleryBorderIconDrift 2.8s ease-in-out infinite alternate;
+  animation-delay: -1s;
+}
+
+@keyframes indexGalleryBorderIconDrift {
+  0% {
+    translate: 0 -2px;
+    rotate: 4deg;
+    scale: 0.94;
+    opacity: 0.7;
+  }
+
+  50% {
+    translate: -7px -9px;
+    rotate: -2deg;
+    scale: 1.02;
+    opacity: 0.88;
+  }
+
+  100% {
+    translate: 4px -15px;
+    rotate: 3deg;
+    scale: 0.98;
+    opacity: 0.76;
+  }
+}
+
 .indexGalleryPreviews {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
   margin: 0 auto 32px;
   gap: clamp(12px, 2.4vw, 28px);
+}
+
+.content.indexSns {
+  isolation: isolate;
+}
+
+.content .indexSnsBorderIcon {
+  position: absolute;
+  z-index: 3;
+  width: clamp(42px, 7vw, 84px);
+  height: auto;
+  margin: 0;
+  pointer-events: none;
+  filter: saturate(0.82) drop-shadow(0 0 7px rgba(156, 71, 117, 0.2));
+  animation: boundaryIconFloat 2.4s ease-in-out infinite alternate;
+}
+
+.indexSnsBorderIconTop {
+  top: 40px;
+  right: 6%;
+  transform: translateY(-50%) rotate(12deg);
+}
+
+.content .indexSnsBorderIconBottom {
+  bottom: clamp(36px, 4vw, 56px);
+  left: 6%;
+  transform: translateY(50%) rotate(-12deg);
+  animation: indexSnsBorderIconDrift 2.9s ease-in-out -1s infinite alternate;
+}
+
+@keyframes indexSnsBorderIconDrift {
+  0% {
+    translate: 0 -2px;
+    rotate: 4deg;
+    scale: 0.94;
+    opacity: 0.7;
+  }
+
+  50% {
+    translate: -7px -9px;
+    rotate: -2deg;
+    scale: 1.02;
+    opacity: 0.88;
+  }
+
+  100% {
+    translate: 4px -15px;
+    rotate: 3deg;
+    scale: 0.98;
+    opacity: 0.76;
+  }
 }
 
 .indexGalleryPreview {
@@ -1024,6 +1123,14 @@ div.center {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .content .indexGalleryBorderIcon {
+    animation: none;
+  }
+
+  .content .indexSnsBorderIcon {
+    animation: none;
+  }
+
   .streamTrack {
     transition: none;
   }
@@ -1505,7 +1612,7 @@ footer .footerSocial img {
   --float-x-rotate-start: -4deg;
   --float-x-rotate-end: 6deg;
   --float-x-duration: 5.4s;
-  --float-x-delay: -1.9s;
+  --float-x-delay: 0.2s;
   --float-x-direction: alternate;
   --float-y-start: -7px;
   --float-y-middle: 4px;
@@ -1513,10 +1620,10 @@ footer .footerSocial img {
   --float-y-rotate-start: -5deg;
   --float-y-rotate-end: 4deg;
   --float-y-duration: 3.6s;
-  --float-y-delay: -0.8s;
+  --float-y-delay: 0.5s;
   --float-y-direction: alternate-reverse;
   --twinkle-duration: 4.8s;
-  --twinkle-delay: -2.1s;
+  --twinkle-delay: 0.1s;
   --twinkle-start: 0.94;
   --twinkle-end: 1.08;
 }
@@ -1528,7 +1635,7 @@ footer .footerSocial img {
   --float-x-rotate-start: -7deg;
   --float-x-rotate-end: 4deg;
   --float-x-duration: 4.1s;
-  --float-x-delay: -2.4s;
+  --float-x-delay: 0.7s;
   --float-x-direction: alternate-reverse;
   --float-y-start: -10px;
   --float-y-middle: 7px;
@@ -1536,10 +1643,10 @@ footer .footerSocial img {
   --float-y-rotate-start: 5deg;
   --float-y-rotate-end: -4deg;
   --float-y-duration: 5.2s;
-  --float-y-delay: -3.1s;
+  --float-y-delay: 0.2s;
   --float-y-direction: alternate;
   --twinkle-duration: 3.9s;
-  --twinkle-delay: -1.4s;
+  --twinkle-delay: 0.5s;
   --twinkle-start: 0.9;
   --twinkle-end: 1.06;
 }
@@ -1551,7 +1658,7 @@ footer .footerSocial img {
   --float-x-rotate-start: -5deg;
   --float-x-rotate-end: 7deg;
   --float-x-duration: 6.1s;
-  --float-x-delay: -0.6s;
+  --float-x-delay: 0.1s;
   --float-x-direction: alternate;
   --float-y-start: -13px;
   --float-y-middle: 8px;
@@ -1559,10 +1666,10 @@ footer .footerSocial img {
   --float-y-rotate-start: -7deg;
   --float-y-rotate-end: 5deg;
   --float-y-duration: 3.3s;
-  --float-y-delay: -2.2s;
+  --float-y-delay: 0.8s;
   --float-y-direction: alternate-reverse;
   --twinkle-duration: 5.5s;
-  --twinkle-delay: -3.2s;
+  --twinkle-delay: 0.3s;
   --twinkle-start: 0.95;
   --twinkle-end: 1.1;
 }
@@ -1574,7 +1681,7 @@ footer .footerSocial img {
   --float-x-rotate-start: 6deg;
   --float-x-rotate-end: -5deg;
   --float-x-duration: 3.8s;
-  --float-x-delay: -2.8s;
+  --float-x-delay: 0.9s;
   --float-x-direction: alternate-reverse;
   --float-y-start: -10px;
   --float-y-middle: -4px;
@@ -1582,10 +1689,10 @@ footer .footerSocial img {
   --float-y-rotate-start: -4deg;
   --float-y-rotate-end: 8deg;
   --float-y-duration: 4.7s;
-  --float-y-delay: -1.3s;
+  --float-y-delay: 0.4s;
   --float-y-direction: alternate;
   --twinkle-duration: 3.5s;
-  --twinkle-delay: -0.8s;
+  --twinkle-delay: 0.7s;
   --twinkle-start: 0.92;
   --twinkle-end: 1.07;
 }
@@ -1597,7 +1704,7 @@ footer .footerSocial img {
   --float-x-rotate-start: -8deg;
   --float-x-rotate-end: 5deg;
   --float-x-duration: 4.9s;
-  --float-x-delay: -3.3s;
+  --float-x-delay: 0.4s;
   --float-x-direction: alternate;
   --float-y-start: -6px;
   --float-y-middle: -4px;
@@ -1605,10 +1712,10 @@ footer .footerSocial img {
   --float-y-rotate-start: 4deg;
   --float-y-rotate-end: -7deg;
   --float-y-duration: 2.9s;
-  --float-y-delay: -1.7s;
+  --float-y-delay: 0.9s;
   --float-y-direction: alternate;
   --twinkle-duration: 4.3s;
-  --twinkle-delay: -2.6s;
+  --twinkle-delay: 0.2s;
   --twinkle-start: 0.9;
   --twinkle-end: 1.05;
 }
@@ -1620,7 +1727,7 @@ footer .footerSocial img {
   --float-x-rotate-start: 5deg;
   --float-x-rotate-end: -7deg;
   --float-x-duration: 4.4s;
-  --float-x-delay: -1.5s;
+  --float-x-delay: 0.6s;
   --float-x-direction: alternate-reverse;
   --float-y-start: -13px;
   --float-y-middle: 5px;
@@ -1628,10 +1735,10 @@ footer .footerSocial img {
   --float-y-rotate-start: -6deg;
   --float-y-rotate-end: 6deg;
   --float-y-duration: 5.8s;
-  --float-y-delay: -2.7s;
+  --float-y-delay: 0.3s;
   --float-y-direction: alternate-reverse;
   --twinkle-duration: 6.2s;
-  --twinkle-delay: -4.1s;
+  --twinkle-delay: 0.8s;
   --twinkle-start: 0.95;
   --twinkle-end: 1.08;
 }
@@ -1641,6 +1748,18 @@ footer .footerSocial img {
   height: 100%;
   transform-origin: center;
   animation: iconTwinkle var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+}
+
+.topIcon .flyAnimationX,
+.topIcon .flyAnimationY,
+.topIcon .iconTwinkle {
+  animation-play-state: paused;
+}
+
+.topIcon.is-animated .flyAnimationX,
+.topIcon.is-animated .flyAnimationY,
+.topIcon.is-animated .iconTwinkle {
+  animation-play-state: running;
 }
 
 @keyframes iconTwinkle {

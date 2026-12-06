@@ -143,6 +143,7 @@ function playAnimation() {
     const onIconAnimationEnd = (event) => {
       if (event.animationName !== 'popIn') return;
       event.currentTarget.removeEventListener('animationend', onIconAnimationEnd);
+      event.currentTarget.closest('.topIcon')?.classList.add('is-animated');
       remainingIcons--;
       if (remainingIcons === 0) {
         scrollGuide.classList.add('is-ready');
