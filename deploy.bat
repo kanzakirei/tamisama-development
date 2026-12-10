@@ -5,6 +5,8 @@ setlocal
 call SSG.exe
 endlocal
 
+xcopy "%~dp0data" "%~dp0output\data" /e /i /y
+
 set FROM="C:\Git\kanzakirei\tamisama-development\output"
 set TO="C:\Git\kanzakirei\tamisama"
 xcopy %FROM% %TO% /e /y
