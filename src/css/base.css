@@ -864,6 +864,14 @@ div.center {
   margin: 0 auto;
 }
 
+@media screen and (max-width: 700px) {
+  .streamCarousel {
+    width: calc(100vw - 24px);
+    margin-left: calc((100% - 100vw + 24px) / 2);
+    margin-right: calc((100% - 100vw + 24px) / 2);
+  }
+}
+
 .streamViewport {
   width: 100%;
   aspect-ratio: 16 / 9;
