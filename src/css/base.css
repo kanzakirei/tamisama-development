@@ -342,6 +342,9 @@ div.center {
   background: rgba(255, 255, 255, 0.76);
   border-left: 3px solid rgba(214, 107, 159, 0.62);
   border-radius: 0 12px 12px 0;
+  font-family: APFont, sans-serif;
+  font-size: clamp(16px, 1.25vw, 23px);
+  font-weight: 700;
 }
 
 .profile + .about {
@@ -593,6 +596,47 @@ div.center {
   gap: 18px;
 }
 
+.errorPageAbout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.errorPageAboutCharacter {
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+}
+
+.errorPage .errorPageAboutCharacter img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 97%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 97%, rgba(0, 0, 0, 0) 100%);
+}
+
+.errorPageAboutMessage {
+  /* min-width: 0; */
+  text-align: center;
+  font-family: APFont, sans-serif;
+  font-size: clamp(16px, 1.25vw, 23px);
+  font-weight: 700;
+}
+
+.errorPageAboutMessage p {
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--color-ink);
+  line-height: 1.65;
+}
+
 .errorPage h1 {
   color: var(--color-accent-strong);
   font-size: clamp(2.2rem, 5vw, 4rem);
@@ -600,7 +644,6 @@ div.center {
 }
 
 .errorPage p {
-  max-width: 38ch;
   color: var(--color-muted);
 }
 
@@ -2422,6 +2465,20 @@ footer .footerSocial img {
   .aboutMessage p {
     margin-bottom: 6px;
     padding: 8px 10px;
+  }
+
+  .errorPageAbout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: min(100%, 380px);
+  }
+
+  .errorPageAboutCharacter {
+    justify-self: center;
+  }
+
+  .errorPageAboutMessage p {
+    margin-bottom: 10px;
   }
 
   .content {
