@@ -161,6 +161,7 @@ div.center {
 
 .titleText {
   margin-bottom: clamp(18px, 2.5vw, 32px);
+  font-family: APFont, sans-serif;
   font-size: clamp(2rem, 4.2vw, 3.5rem);
   font-weight: 700;
   letter-spacing: 0.08em;
