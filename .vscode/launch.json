@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "SSGビルドして統合ブラウザで開く",
+            "type": "editor-browser",
+            "request": "launch",
+            "url": "${workspaceFolder}/output/index.html",
+            "preLaunchTask": "build-ssg"
+        }
+    ]
+}

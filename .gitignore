@@ -1,1 +1,6 @@
 output/
+# .vscode フォルダ内を一旦すべて無視する
+.vscode/*
+# ただしビルド・デバッグ設定ファイルだけはGitに残す
+!.vscode/tasks.json
+!.vscode/launch.json
