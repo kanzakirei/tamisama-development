@@ -1,0 +1,291 @@
+{block:NotLoadItemsPage}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#f7f7f4">
+
+  <!-- BASE必須タグ -->
+  {FaviconTag}
+  {BackgroundTag}
+  {JQueryTag}
+  {GoogleAnalyticsTag}
+
+  <!-- ファビコン一式 -->
+  <link rel="icon" type="image/png" href="https://tamisama.ik-aqua.workers.dev/img/favicon/favicon-96x96.png?v=20261215" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="https://tamisama.ik-aqua.workers.dev/img/favicon/favicon.svg?v=20261215">
+  <link rel="shortcut icon" href="https://tamisama.ik-aqua.workers.dev/img/favicon/favicon.ico?v=20261215">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://tamisama.ik-aqua.workers.dev/img/favicon/apple-touch-icon.png?v=20261215">
+  <link rel="manifest" href="https://tamisama.ik-aqua.workers.dev/img/favicon/site.webmanifest?v=20261215">
+
+  <!-- JavaScript -->
+  <script src="https://tamisama.ik-aqua.workers.dev/js/csv.js" defer></script>
+  <script src="https://tamisama.ik-aqua.workers.dev/js/base.js" defer></script>
+
+  <title>{ShopName}</title>
+
+  <!-- CSS -->
+  <link type="text/css" rel="stylesheet" href="https://tamisama.ik-aqua.workers.dev/css/base.css">
+  <link type="text/css" rel="stylesheet" href="https://tamisama.ik-aqua.workers.dev/css/shop.css">
+
+</head>
+
+<body>
+
+  <header>
+
+    <!-- Loading -->
+    <div id="loading" role="status" aria-label="ページを読み込み中">
+      <div id="loadingLogo">
+        <img class="loadingMark" src="https://tamisama.ik-aqua.workers.dev/img/favicon/favicon.svg?v=20261215" alt="">
+        <span class="loadingTitle">TAMISAMA OFFICIAL SHOP</span>
+      </div>
+    </div>
+
+    <!-- Original Name Logo -->
+    <a href="https://tamisama.ik-aqua.workers.dev/index.html">
+      <img src="https://tamisama.ik-aqua.workers.dev/img/nameLogo.svg" alt="たみ様">
+    </a>
+
+    <!-- Navigation -->
+    <div id="navigation">
+      <ul>
+        <li><a href="https://tamisama.ik-aqua.workers.dev/index.html"><img src="https://tamisama.ik-aqua.workers.dev/img/navHome.svg" alt="home"></a></li>
+        <li><a href="https://tamisama.ik-aqua.workers.dev/about.html"><img src="https://tamisama.ik-aqua.workers.dev/img/navAbout.svg" alt="about"></a></li>
+        <li><a href="https://tamisama.ik-aqua.workers.dev/gallery.html"><img src="https://tamisama.ik-aqua.workers.dev/img/navGallery.svg" alt="gallery"></a></li>
+        <li><a href="{IndexPageURL}"><img src="https://tamisama.ik-aqua.workers.dev/img/navGallery.svg" alt="shop"></a></li>
+
+      </ul>
+    </div>
+    
+    <!-- BASE Menu -->
+    <div class="baseMenuArea">
+      {BASEMenuTag}
+    </div>
+
+  </header>
+
+  <main class="baseMain">
+
+    <!-- BASE Shop Title -->
+    <div class="baseTitleArea titleText neonText center">
+      <p class="splitTextAnimation playAnimation is-animated">
+        {LogoTag}
+      </p>
+    </div>
+
+    <!-- BASE 商品一覧 -->
+    {block:IndexPage}
+    <section class="baseProducts">
+
+      {block:HasItems}
+      <div class="worksGrid">
+
+        {block:Items}
+        <a class="workCard" href="{ItemPageURL}">
+
+          <div class="workVisual">
+
+            {block:ItemImage1}
+              <img src="{ItemImage1URL-500}" alt="{ItemTitle}" loading="lazy" decoding="async">
+            {/block:ItemImage1}
+
+            {block:NoItemImage1}
+              <img src="{ItemNoImageURL}" alt="{ItemTitle}" loading="lazy" decoding="async">
+            {/block:NoItemImage1}
+
+          </div>
+
+          <div class="workInfo">
+            <span>OFFICIAL SHOP</span>
+            <h2>{ItemTitle}</h2>
+            <p>{ItemPrice}</p>
+          </div>
+
+        </a>
+        {/block:Items}
+
+      </div>
+      {/block:HasItems}
+
+      {block:NoItems}
+        <p class="baseNoProducts">現在、販売中の商品はありません。</p>
+      {/block:NoItems}
+
+    </section>
+    {/block:IndexPage}
+
+    <!-- 商品詳細ページ -->
+    {block:ItemPage}
+    <section class="baseItem">
+
+      <div class="baseItemLayout">
+
+        <!-- 商品画像 -->
+        <div class="baseItemGallery">
+
+          <div class="baseItemMainImage">
+            {block:ItemImage1}
+              <img src="{ItemImage1URL-1280}" alt="{ItemTitle}">
+            {/block:ItemImage1}
+
+            {block:NoItemImage1}
+              <img src="{ItemNoImageURL}" alt="{ItemTitle}">
+            {/block:NoItemImage1}
+          </div>
+
+          <div class="baseItemSubImages">
+
+            {block:ItemImage2}
+              <img src="{ItemImage2URL-500}" alt="{ItemTitle}">
+            {/block:ItemImage2}
+
+            {block:ItemImage3}
+              <img src="{ItemImage3URL-500}" alt="{ItemTitle}">
+            {/block:ItemImage3}
+
+            {block:ItemImage4}
+              <img src="{ItemImage4URL-500}" alt="{ItemTitle}">
+            {/block:ItemImage4}
+
+            {block:ItemImage5}
+              <img src="{ItemImage5URL-500}" alt="{ItemTitle}">
+            {/block:ItemImage5}
+
+          </div>
+        </div>
+
+        <!-- 商品情報 -->
+        <div class="baseItemInfo">
+
+          <span class="baseItemLabel">OFFICIAL SHOP</span>
+
+          <h1>{ItemTitle}</h1>
+
+          <p class="baseItemPrice">{ItemPrice}</p>
+
+          <div class="baseItemDescription">
+            {ItemDetail}
+          </div>
+
+          <!-- 購入ボタン -->
+          <div class="baseItemPurchase">
+            {block:PurchaseForm}
+              {ItemSelectTag}
+              {PurchaseButton}
+            {/block:PurchaseForm}
+          </div>
+
+          {block:NoItemStock}
+            <p class="baseItemSoldout">SOLD OUT</p>
+          {/block:NoItemStock}
+          
+          <!-- 送料・通報 -->
+          <div class="baseItemNotice">
+            {ItemAttentionTag}
+          </div>
+
+          <div class="baseItemReport">
+            {IllegalReportTag}
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+    {/block:ItemPage}
+
+    {PageContents}
+
+  </main>
+
+  <footer>
+
+    <div class="footerInner">
+
+      <div class="footerTop">
+
+        <!-- Original Footer Logo -->
+        <a class="footerLogo" href="https://tamisama.ik-aqua.workers.dev/index.html">
+          <img src="https://tamisama.ik-aqua.workers.dev/img/nameLogo.svg" alt="たみ様">
+        </a>
+
+        <nav class="footerNav" aria-label="フッターナビゲーション">
+          <a href="https://tamisama.ik-aqua.workers.dev/index.html">HOME</a>
+          <a href="https://tamisama.ik-aqua.workers.dev/about.html">ABOUT</a>
+          <a href="https://tamisama.ik-aqua.workers.dev/gallery.html">GALLERY</a>
+          <a href="https://tamisama.ik-aqua.workers.dev/shop.html">SHOP</a>
+        </nav>
+
+      </div>
+
+      <div class="line footerDivider" aria-hidden="true"></div>
+
+      <div class="footerBottom">
+
+        <div class="footerMeta">
+
+          <!-- BASE Legal Links -->
+          <p><a href="{ContactPageURL}">お問い合わせ</a></p>
+          <p><a href="{PrivacyPageURL}">プライバシーポリシー</a></p>
+          <p><a href="{LawPageURL}">特定商取引法に基づく表記</a></p>
+          <br>
+          <p>掲載されている素材・情報は、予告なく変更・削除される場合があります。</p>
+          <p>当サイト内の画像・文章などの無断転載および複製を禁止します。</p>
+
+          <p class="footerCopyright">
+            <span>&copy;</span> 2026 tamisama
+          </p>
+
+        </div>
+
+        <nav class="footerSocial" id="sns" aria-label="SNS">
+
+          <a href="https://x.com/tamisama_" aria-label="X" target="_blank" rel="noopener noreferrer">
+            <img src="https://tamisama.ik-aqua.workers.dev/img/sns/twitter.svg" alt="">
+          </a>
+
+          <a href="https://twitch.tv/tamisama_" aria-label="Twitch" target="_blank" rel="noopener noreferrer">
+            <img src="https://tamisama.ik-aqua.workers.dev/img/sns/twitch.svg" alt="">
+          </a>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
+{/block:NotLoadItemsPage}
+
+{block:LoadItemsPage}
+
+{block:Items}
+<article class="baseProduct">
+
+  <a href="{ItemPageURL}" class="baseProductLink">
+
+    <div class="baseProductImage">
+      {block:ItemImage1}
+        <img src="{ItemImage1URL-500}" alt="{ItemTitle}">
+      {/block:ItemImage1}
+
+      {block:NoItemImage1}
+        <img src="{ItemNoImageURL}" alt="{ItemTitle}">
+      {/block:NoItemImage1}
+    </div>
+
+    <h2 class="baseProductName">{ItemTitle}</h2>
+    <p class="baseProductPrice">{ItemPrice}</p>
+
+  </a>
+
+</article>
+{/block:Items}
+
+{/block:LoadItemsPage}

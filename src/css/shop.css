@@ -1,0 +1,239 @@
+
+    /* BASE専用メインレイアウト */
+    .baseMain {
+      padding-top: 60px;
+      position: relative;
+    }
+
+    /* ショップタイトル */
+    .baseTitleArea {
+      width: 100%;
+      text-align: center;
+      padding: 30px 0 15px;
+      box-sizing: border-box;
+    }
+    
+    /* BASEメニュー */
+    .baseMenuArea {
+      position: absolute;
+      top: 0;
+      right: 20px;
+      z-index: 800;
+      width: max-content;
+      height: 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .baseMenuArea #baseMenu ul {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .baseMenuArea #baseMenu li {
+      float: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .baseMenuArea #baseMenu li a {
+      display: flex;
+      align-items: center;
+      padding: 5px;
+    }
+
+    .baseMenuArea img {
+      display: block;
+      width: auto;
+      height: 30px;
+      aspect-ratio: auto;
+      pointer-events: auto;
+    }
+
+    /* BASE 商品一覧 */
+    .baseProducts {
+      width: 92%;
+      max-width: 1200px;
+      margin: 40px auto 80px;
+    }
+
+    .baseProductGrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px 24px;
+    }
+
+    .baseProduct {
+      min-width: 0;
+    }
+
+    .baseProductLink {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .baseProductImage {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .baseProductImage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .baseProductName {
+      margin: 14px 0 6px;
+      font-size: 16px;
+    }
+
+    .baseProductPrice {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .baseProductSoldout {
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .baseNoProducts {
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    @media (max-width: 700px) {
+      .baseProductGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 14px;
+      }
+    }
+
+    /* BASE 商品詳細 */
+
+    .baseItem {
+      width: min(1100px, 92%);
+      margin: 50px auto 80px;
+    }
+
+    .baseItemLayout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    /* 商品画像 */
+
+    .baseItemMainImage {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--color-image-bg);
+      border-radius: 14px;
+    }
+
+    .baseItemMainImage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .baseItemSubImages {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .baseItemSubImages img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: var(--color-image-bg);
+      border-radius: 8px;
+    }
+
+    /* 商品情報 */
+
+    .baseItemInfo {
+      padding: 10px 0;
+    }
+
+    .baseItemLabel {
+      color: var(--color-accent-strong);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .baseItemInfo h1 {
+      margin: 12px 0;
+      color: var(--color-ink);
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.4;
+    }
+
+    .baseItemPrice {
+      margin: 20px 0;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .baseItemDescription {
+      margin: 30px 0;
+      color: var(--color-muted);
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+
+    /* 購入ボタン */
+
+    .baseItemPurchase {
+      margin-top: 30px;
+    }
+
+    .baseItemPurchase .purchaseButton__btn {
+      width: 100%;
+      min-height: 54px;
+      border: none;
+      border-radius: 8px;
+      background: var(--color-ink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .baseItemSoldout {
+      margin-top: 12px;
+      color: var(--color-muted);
+      font-weight: 700;
+    }
+
+    /* スマートフォン */
+
+    @media (max-width: 700px) {
+      .baseItem {
+        margin-top: 30px;
+      }
+
+      .baseItemLayout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .baseItemSubImages {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+    }
+    
