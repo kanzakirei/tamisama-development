@@ -575,7 +575,6 @@
   height: auto;
   margin: 0;
   pointer-events: none;
-  filter: saturate(0.82) drop-shadow(0 0 7px rgba(156, 71, 117, 0.2));
   animation: boundaryIconFloat 2.2s ease-in-out infinite alternate;
 }
 
@@ -635,7 +634,6 @@
   height: auto;
   margin: 0;
   pointer-events: none;
-  filter: saturate(0.82) drop-shadow(0 0 7px rgba(156, 71, 117, 0.2));
   animation: boundaryIconFloat 2.4s ease-in-out infinite alternate;
 }
 
