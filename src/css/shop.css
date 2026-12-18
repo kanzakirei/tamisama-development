@@ -254,8 +254,8 @@
 
 /* 購入ボタン */
 .baseItemPurchase .purchaseButton button {
-  background-color: var(--color-accent-strong);
-  border-color: var(--color-accent-strong);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 /* 売り切れ表示 */
@@ -550,13 +550,7 @@
 }
 
 .baseItemSubImages img.is-active {
-  outline: 2px solid var(--color-accent-strong);
-  outline-offset: -2px;
-}
-
-/* 画像選択時のフォーカス */
-.baseItemSubImages img.is-active {
-  outline: 2px solid var(--color-accent-strong);
+  outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
 
