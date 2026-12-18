@@ -3,13 +3,13 @@
   "short_name": "",
   "icons": [
     {
-      "src": "/img/favicon/web-app-manifest-192x192.png?v=20261215",
+      "src": "/img/favicon/webAppManifest192x192.png?v=20261215",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/img/favicon/web-app-manifest-512x512.png?v=20261215",
+      "src": "/img/favicon/webAppManifest512x512.png?v=20261215",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

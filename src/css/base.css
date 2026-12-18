@@ -1,7 +1,7 @@
-@import url('./base-core.css');
-@import url('./base-sections.css');
-@import url('./base-content.css');
-@import url('./base-footer.css');
-@import url('./base-animations.css');
-@import url('./base-pages.css');
-@import url('./base-responsive.css');
+@import url('./baseCore.css');
+@import url('./baseSections.css');
+@import url('./baseContent.css');
+@import url('./baseFooter.css');
+@import url('./baseAnimations.css');
+@import url('./basePages.css');
+@import url('./baseResponsive.css');
