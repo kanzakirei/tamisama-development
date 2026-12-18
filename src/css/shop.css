@@ -1,239 +1,460 @@
 
-    /* BASE専用メインレイアウト */
-    .baseMain {
-      padding-top: 60px;
-      position: relative;
-    }
+/* BASE専用メインレイアウト */
+.baseMain {
+  padding-top: 60px;
+  position: relative;
+}
 
-    /* ショップタイトル */
-    .baseTitleArea {
-      width: 100%;
-      text-align: center;
-      padding: 30px 0 15px;
-      box-sizing: border-box;
-    }
-    
-    /* BASEメニュー */
-    .baseMenuArea {
-      position: absolute;
-      top: 0;
-      right: 20px;
-      z-index: 800;
-      width: max-content;
-      height: 60px;
-      display: flex;
-      align-items: center;
-    }
+/* ショップタイトル */
+.baseTitleArea {
+  width: 100%;
+  text-align: center;
+  padding: 30px 0 15px;
+  box-sizing: border-box;
+}
 
-    .baseMenuArea #baseMenu ul {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
+/* BASEメニュー */
+.baseMenuArea {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  z-index: 800;
+  width: max-content;
+  height: 60px;
+  display: flex;
+  align-items: center;
+}
 
-    .baseMenuArea #baseMenu li {
-      float: none;
-      margin: 0;
-      padding: 0;
-    }
+.baseMenuArea #baseMenu ul {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-    .baseMenuArea #baseMenu li a {
-      display: flex;
-      align-items: center;
-      padding: 5px;
-    }
+.baseMenuArea #baseMenu li {
+  float: none;
+  margin: 0;
+  padding: 0;
+}
 
-    .baseMenuArea img {
-      display: block;
-      width: auto;
-      height: 30px;
-      aspect-ratio: auto;
-      pointer-events: auto;
-    }
+.baseMenuArea #baseMenu li a {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+}
 
-    /* BASE 商品一覧 */
-    .baseProducts {
-      width: 92%;
-      max-width: 1200px;
-      margin: 40px auto 80px;
-    }
+.baseMenuArea img {
+  display: block;
+  width: auto;
+  height: 30px;
+  aspect-ratio: auto;
+  pointer-events: auto;
+}
 
-    .baseProductGrid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 40px 24px;
-    }
+/* BASE 商品一覧 */
+.baseProducts {
+  width: 92%;
+  max-width: 1200px;
+  margin: 40px auto 80px;
+}
 
-    .baseProduct {
-      min-width: 0;
-    }
+.baseProductGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+}
 
-    .baseProductLink {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-    }
+.baseProduct {
+  min-width: 0;
+}
 
-    .baseProductImage {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-    }
+.baseProductLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
 
-    .baseProductImage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+.baseProductImage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
 
-    .baseProductName {
-      margin: 14px 0 6px;
-      font-size: 16px;
-    }
+.baseProductImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-    .baseProductPrice {
-      margin: 0;
-      font-size: 14px;
-    }
+.baseProductName {
+  margin: 14px 0 6px;
+  font-size: 16px;
+}
 
-    .baseProductSoldout {
-      margin-top: 8px;
-      font-size: 12px;
-    }
+.baseProductPrice {
+  margin: 0;
+  font-size: 14px;
+}
 
-    .baseNoProducts {
-      text-align: center;
-      padding: 60px 0;
-    }
+.baseProductSoldout {
+  margin-top: 8px;
+  font-size: 12px;
+}
 
-    @media (max-width: 700px) {
-      .baseProductGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 14px;
-      }
-    }
+.baseNoProducts {
+  text-align: center;
+  padding: 60px 0;
+}
 
-    /* BASE 商品詳細 */
+@media (max-width: 700px) {
+  .baseProductGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+}
 
-    .baseItem {
-      width: min(1100px, 92%);
-      margin: 50px auto 80px;
-    }
+/* BASE 商品詳細 */
 
-    .baseItemLayout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 50px;
-      align-items: start;
-    }
+.baseItem {
+  width: min(1100px, 92%);
+  margin: 50px auto 80px;
+}
 
-    /* 商品画像 */
+.baseItemLayout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 50px;
+  align-items: start;
+}
 
-    .baseItemMainImage {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      background: var(--color-image-bg);
-      border-radius: 14px;
-    }
+/* 商品画像 */
 
-    .baseItemMainImage img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+.baseItemMainImage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--color-image-bg);
+  border-radius: 14px;
+}
 
-    .baseItemSubImages {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-    }
+.baseItemMainImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 
-    .baseItemSubImages img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      background: var(--color-image-bg);
-      border-radius: 8px;
-    }
+.baseItemSubImages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
 
-    /* 商品情報 */
+.baseItemSubImages img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--color-image-bg);
+  border-radius: 8px;
+}
 
-    .baseItemInfo {
-      padding: 10px 0;
-    }
+/* 商品情報 */
 
-    .baseItemLabel {
-      color: var(--color-accent-strong);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-    }
+.baseItemInfo {
+  padding: 10px 0;
+}
 
-    .baseItemInfo h1 {
-      margin: 12px 0;
-      color: var(--color-ink);
-      font-size: clamp(22px, 3vw, 32px);
-      line-height: 1.4;
-    }
+.baseItemLabel {
+  color: var(--color-accent-strong);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
 
-    .baseItemPrice {
-      margin: 20px 0;
-      font-size: 24px;
-      font-weight: 700;
-    }
+.baseItemInfo h1 {
+  margin: 12px 0;
+  color: var(--color-ink);
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.4;
+}
 
-    .baseItemDescription {
-      margin: 30px 0;
-      color: var(--color-muted);
-      line-height: 1.9;
-      overflow-wrap: anywhere;
-    }
+.baseItemPrice {
+  margin: 20px 0;
+  font-size: 24px;
+  font-weight: 700;
+}
 
-    /* 購入ボタン */
+.baseItemDescription {
+  margin: 30px 0;
+  color: var(--color-muted);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
 
-    .baseItemPurchase {
-      margin-top: 30px;
-    }
+/* 購入ボタン */
 
-    .baseItemPurchase .purchaseButton__btn {
-      width: 100%;
-      min-height: 54px;
-      border: none;
-      border-radius: 8px;
-      background: var(--color-ink);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+.baseItemPurchase {
+  margin-top: 30px;
+}
 
-    .baseItemSoldout {
-      margin-top: 12px;
-      color: var(--color-muted);
-      font-weight: 700;
-    }
+.baseItemPurchase .purchaseButton__btn {
+  width: 100%;
+  min-height: 54px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-    /* スマートフォン */
+.baseItemSoldout {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-weight: 700;
+}
 
-    @media (max-width: 700px) {
-      .baseItem {
-        margin-top: 30px;
-      }
+/* INQUIRY / CONTACT */
 
-      .baseItemLayout {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
+.inquirySection {
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  margin: 60px auto;
+  color: var(--color-ink);
+  line-height: 1.8;
+}
 
-      .baseItemSubImages {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 8px;
-      }
-    }
-    
+.inquirySection h1 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 28px;
+}
+
+.inquirySection > p {
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* フォーム */
+.inquirySection form {
+  width: 100%;
+  margin: 30px auto 0;
+}
+
+.inquirySection dl {
+  margin: 0;
+}
+
+.inquirySection dt {
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.inquirySection dt span {
+  margin-left: 8px;
+  color: var(--color-accent-strong);
+  font-size: 12px;
+}
+
+.inquirySection dd {
+  margin: 8px 0 0;
+}
+
+.inquirySection input[type="text"],
+.inquirySection textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.inquirySection textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+/* エラー表示 */
+.inquirySection .error {
+  color: var(--color-accent-strong);
+}
+
+/* 送信ボタン */
+.inquirySection .control-panel {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.inquirySection input[type="submit"] {
+  min-width: 200px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-accent-strong);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* PRIVACY POLICY */
+
+#privacy {
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  margin: 60px auto;
+  color: var(--color-ink);
+  line-height: 1.8;
+  margin: 60px auto;
+  color: var(--color-ink);
+  line-height: 1.8;
+}
+
+#privacy h2 {
+  margin-bottom: 30px;
+  font-size: 24px;
+  text-align: center;
+}
+
+#privacy .privacy_intro {
+  margin-bottom: 30px;
+  color: var(--color-muted);
+}
+
+#privacy dl {
+  margin: 0;
+}
+
+#privacy dt {
+  margin-top: 28px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+#privacy dd {
+  margin: 10px 0 0;
+  color: var(--color-muted);
+}
+
+#privacy ul {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+#privacy li {
+  margin-bottom: 6px;
+  list-style: none;
+  text-indent: -1em;
+}
+
+#privacy a {
+  color: var(--color-accent-strong);
+  overflow-wrap: anywhere;
+}
+
+/* LAW / 特定商取引法 */
+
+#law {
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  margin: 60px auto;
+  color: var(--color-ink);
+  line-height: 1.8;
+}
+
+#law h2 {
+  margin-bottom: 30px;
+  font-size: 24px;
+  text-align: center;
+}
+
+#law h3 {
+  margin-top: 28px;
+  margin-bottom: 8px;
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#law p {
+  margin: 0 0 12px;
+  color: var(--color-muted);
+}
+
+#law .law_attention {
+  margin: 12px 0 20px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#law .law_anchor {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+#law .law__telnum {
+  display: flex;
+  align-items: center;
+}
+
+/* スマートフォン */
+@media (max-width: 954px) {
+  .baseItem {
+    margin-top: 30px;
+  }
+
+  .baseItemLayout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .baseItemSubImages {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  /* INQUIRY / CONTACT */
+
+  .inquirySection {
+    margin: 40px auto;
+  }
+
+  .inquirySection h1 {
+    font-size: 24px;
+  }
+
+  /* PRIVACY POLICY */
+
+  #privacy {
+    width: calc(100% - 32px);
+    margin: 40px auto;
+  }
+
+  #privacy h2 {
+    font-size: 20px;
+  }
+
+  /* LAW / 特定商取引法 */
+
+  #law {
+    margin: 40px auto;
+  }
+
+  #law h2 {
+    font-size: 20px;
+  }
+}
