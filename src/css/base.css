@@ -2016,7 +2016,7 @@ footer .footerSocial img {
   line-height: 1.6;
 }
 
-/* 画面サイズ別設定 */
+/* PC */
 @media screen and (min-width: 955px) {
 
   /* ナビゲーション */
@@ -2160,7 +2160,7 @@ footer .footerSocial img {
   }
 }
 
-/* 画面サイズ別設定 */
+/* スマートフォン */
 @media screen and (max-width: 954px) {
 
   /* ナビゲーション */
