@@ -2185,7 +2185,7 @@ footer .footerSocial img {
       radial-gradient(circle at 92% 14%, rgba(210, 172, 226, 0.18), transparent 32%);
     backdrop-filter: blur(14px) saturate(1.2);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    z-index: 800;
+    z-index: 801;
   }
 
   #navigation::before {
