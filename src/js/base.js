@@ -217,7 +217,7 @@ async function setupStreamCarousel() {
     slide.toggleAttribute('inert', index !== 0);
 
     const frame = document.createElement('iframe');
-    frame.dataset.src = `https://clips.twitch.tv/embed?clip=${encodeURIComponent(clip)}&parent=tamisama.ik-aqua.workers.dev`;
+    frame.dataset.src = `https://clips.twitch.tv/embed?clip=${encodeURIComponent(clip)}&parent=tamisama.pages.dev`;
     frame.title = `Twitchの切り抜き ${index + 1}`;
     frame.setAttribute('frameborder', '0');
     frame.allowFullscreen = true;
