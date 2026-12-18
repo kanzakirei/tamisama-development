@@ -413,6 +413,7 @@
 
 /* スマートフォン */
 @media (max-width: 954px) {
+  
   .baseItem {
     margin-top: 30px;
   }
@@ -427,6 +428,19 @@
     gap: 8px;
   }
 
+  /* BASEメニュー */
+
+  .baseMenuArea {
+    position: absolute;
+    top: 0;
+    right: 70px;
+    z-index: 800;
+    width: max-content;
+    height: 60px;
+    display: flex;
+    align-items: center;
+  }
+  
   /* INQUIRY / CONTACT */
 
   .inquirySection {
