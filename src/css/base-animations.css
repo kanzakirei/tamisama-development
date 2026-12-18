@@ -1,0 +1,625 @@
+/* =================================
+   ロード画面
+================================= */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.36) 27%, transparent 52%),
+    linear-gradient(155deg, var(--color-canvas) 0%, #fff0f6 58%, #f8d9e8 100%);
+  visibility: visible;
+  opacity: 1;
+}
+
+#loading::before,
+#loading::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+#loading::before {
+  z-index: 0;
+  bottom: -4vh;
+  left: -12%;
+  width: 124%;
+  height: 28vh;
+  min-height: 130px;
+  background: rgba(214, 107, 159, 0.24);
+  clip-path: ellipse(78% 47% at 50% 100%);
+  animation: loadingWave 8s ease-in-out infinite alternate;
+}
+
+#loading::after {
+  z-index: 1;
+  bottom: -10vh;
+  left: -15%;
+  width: 130%;
+  height: 28vh;
+  min-height: 130px;
+  background: linear-gradient(110deg, #f3c5dc, var(--color-accent) 54%, #e8bdd4);
+  clip-path: ellipse(80% 46% at 58% 100%);
+  animation: loadingWave 10s ease-in-out infinite alternate-reverse;
+}
+
+#loadingLogo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: loadingReveal 0.85s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+#loadingLogo img {
+  display: block;
+  width: clamp(76px, 9vw, 108px);
+  height: auto;
+  filter: saturate(0.82) drop-shadow(0 8px 20px rgba(214, 107, 159, 0.28));
+  animation: loadingMarkFloat 3s ease-in-out 0.85s infinite;
+}
+
+.loadingTitle {
+  padding-left: 0.28em;
+  color: var(--color-accent-strong);
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+#loading.fadeOut {
+  pointer-events: none;
+  animation: loadingCurtainLift 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+#loading.fadeOut #loadingLogo {
+  animation: loadingLogoExit 0.28s ease-in 0.04s forwards;
+}
+
+@keyframes loadingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loadingMarkFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes loadingWave {
+  from {
+    transform: translateX(-1.5%);
+  }
+
+  to {
+    transform: translateX(1.5%);
+  }
+}
+
+@keyframes loadingLogoExit {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+  }
+}
+
+@keyframes loadingCurtainLift {
+  from {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  82% {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+
+  to {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loadingLogo,
+  #loadingLogo img,
+  #loading::before,
+  #loading::after {
+    animation: none;
+  }
+
+  #loading.fadeOut {
+    animation: fadeOutAnime 0.2s ease forwards;
+  }
+
+  #loading.fadeOut #loadingLogo {
+    animation: none;
+  }
+}
+
+/* =================================
+   フェードイン
+================================= */
+.fadeIn {
+  animation: fadeInAnime .3s ease 0s 1 normal forwards;
+}
+
+@keyframes fadeInAnime {
+  from {
+    visibility: visible;
+    opacity: 0;
+  }
+
+  to {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* =================================
+   フェードアウト
+================================= */
+.fadeOut {
+  animation: fadeOutAnime .3s ease 0s 1 normal forwards;
+}
+
+@keyframes fadeOutAnime {
+  from {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* =================================
+   フェードアップ
+================================= */
+.fadeUp {
+  animation-name: fadeUpAnime;
+  animation-duration: 0.5s;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+@keyframes fadeUpAnime {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   水平にふわふわ
+================================= */
+.flyAnimationX {
+  animation-name: floating-x;
+  animation-duration: var(--float-x-duration, 3.2s);
+  animation-timing-function: ease-in-out;
+  animation-delay: var(--float-x-delay, 0s);
+  animation-iteration-count: infinite;
+  animation-direction: var(--float-x-direction, alternate-reverse);
+  animation-fill-mode: backwards;
+}
+
+@keyframes floating-x {
+  0% {
+    transform: translateX(var(--float-x-start, -12px)) rotate(var(--float-x-rotate-start, -5deg));
+  }
+
+  42% {
+    transform: translateX(var(--float-x-middle, 0px)) rotate(var(--float-x-rotate-middle, 0deg));
+  }
+
+  100% {
+    transform: translateX(var(--float-x-end, 12px)) rotate(var(--float-x-rotate-end, 5deg));
+  }
+}
+
+/* =================================
+   垂直にふわふわ
+================================= */
+.flyAnimationY {
+  animation-name: floating-y;
+  animation-duration: var(--float-y-duration, 1.8s);
+  animation-timing-function: ease-in-out;
+  animation-delay: var(--float-y-delay, 0s);
+  animation-iteration-count: infinite;
+  animation-direction: var(--float-y-direction, alternate-reverse);
+  animation-fill-mode: backwards;
+}
+
+@keyframes floating-y {
+  0% {
+    transform: translateY(var(--float-y-start, -9px)) rotate(var(--float-y-rotate-start, -4deg));
+  }
+
+  58% {
+    transform: translateY(var(--float-y-middle, 0px)) rotate(var(--float-y-rotate-middle, 0deg));
+  }
+
+  100% {
+    transform: translateY(var(--float-y-end, 9px)) rotate(var(--float-y-rotate-end, 4deg));
+  }
+}
+
+/* =================================
+   文字のアニメーション
+================================= */
+.splitTextAnimation span {
+  display: inline-block;
+  opacity: 0;
+}
+
+.splitTextAnimation.is-animated span {
+  animation-name: splitTextfadeUpKeyframes;
+  animation-duration: 0.4s;
+  animation-timing-function: ease-out;
+  animation-delay: calc(var(--delay) * 0.02s);
+  animation-fill-mode: forwards;
+}
+
+.topMessage .splitTextAnimation.is-animated span {
+  animation-delay: calc(0.5s + (var(--delay) * 0.02s));
+}
+
+@keyframes splitTextfadeUpKeyframes {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   ポップアップ
+================================= */
+.popUpAnimation {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.popUpAnimation.is-animated {
+  animation-name: popIn;
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation-fill-mode: forwards;
+}
+
+.topIcon .popUpAnimation.is-animated {
+  animation-delay: calc(0.9s + (var(--icon-delay, 0) * 0.12s));
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.topIcon {
+  position: absolute;
+  z-index: 2;
+  width: clamp(27px, 3.2vw, 42px);
+  aspect-ratio: 1;
+  opacity: 0.76;
+  pointer-events: none;
+}
+
+.topIcon1 {
+  --float-x-start: -8px;
+  --float-x-middle: 3px;
+  --float-x-end: 10px;
+  --float-x-rotate-start: -4deg;
+  --float-x-rotate-end: 6deg;
+  --float-x-duration: 5.4s;
+  --float-x-delay: 0.2s;
+  --float-x-direction: alternate;
+  --float-y-start: -7px;
+  --float-y-middle: 4px;
+  --float-y-end: 8px;
+  --float-y-rotate-start: -5deg;
+  --float-y-rotate-end: 4deg;
+  --float-y-duration: 3.6s;
+  --float-y-delay: 0.5s;
+  --float-y-direction: alternate-reverse;
+  --twinkle-duration: 4.8s;
+  --twinkle-delay: 0.1s;
+  --twinkle-start: 0.94;
+  --twinkle-end: 1.08;
+}
+
+.topIcon2 {
+  --float-x-start: -14px;
+  --float-x-middle: 6px;
+  --float-x-end: 10px;
+  --float-x-rotate-start: -7deg;
+  --float-x-rotate-end: 4deg;
+  --float-x-duration: 4.1s;
+  --float-x-delay: 0.7s;
+  --float-x-direction: alternate-reverse;
+  --float-y-start: -10px;
+  --float-y-middle: 7px;
+  --float-y-end: 12px;
+  --float-y-rotate-start: 5deg;
+  --float-y-rotate-end: -4deg;
+  --float-y-duration: 5.2s;
+  --float-y-delay: 0.2s;
+  --float-y-direction: alternate;
+  --twinkle-duration: 3.9s;
+  --twinkle-delay: 0.5s;
+  --twinkle-start: 0.9;
+  --twinkle-end: 1.06;
+}
+
+.topIcon3 {
+  --float-x-start: -11px;
+  --float-x-middle: -4px;
+  --float-x-end: 15px;
+  --float-x-rotate-start: -5deg;
+  --float-x-rotate-end: 7deg;
+  --float-x-duration: 6.1s;
+  --float-x-delay: 0.1s;
+  --float-x-direction: alternate;
+  --float-y-start: -13px;
+  --float-y-middle: 8px;
+  --float-y-end: 7px;
+  --float-y-rotate-start: -7deg;
+  --float-y-rotate-end: 5deg;
+  --float-y-duration: 3.3s;
+  --float-y-delay: 0.8s;
+  --float-y-direction: alternate-reverse;
+  --twinkle-duration: 5.5s;
+  --twinkle-delay: 0.3s;
+  --twinkle-start: 0.95;
+  --twinkle-end: 1.1;
+}
+
+.topIcon4 {
+  --float-x-start: -7px;
+  --float-x-middle: 6px;
+  --float-x-end: 12px;
+  --float-x-rotate-start: 6deg;
+  --float-x-rotate-end: -5deg;
+  --float-x-duration: 3.8s;
+  --float-x-delay: 0.9s;
+  --float-x-direction: alternate-reverse;
+  --float-y-start: -10px;
+  --float-y-middle: -4px;
+  --float-y-end: 6px;
+  --float-y-rotate-start: -4deg;
+  --float-y-rotate-end: 8deg;
+  --float-y-duration: 4.7s;
+  --float-y-delay: 0.4s;
+  --float-y-direction: alternate;
+  --twinkle-duration: 3.5s;
+  --twinkle-delay: 0.7s;
+  --twinkle-start: 0.92;
+  --twinkle-end: 1.07;
+}
+
+.topIcon5 {
+  --float-x-start: -15px;
+  --float-x-middle: 8px;
+  --float-x-end: 9px;
+  --float-x-rotate-start: -8deg;
+  --float-x-rotate-end: 5deg;
+  --float-x-duration: 4.9s;
+  --float-x-delay: 0.4s;
+  --float-x-direction: alternate;
+  --float-y-start: -6px;
+  --float-y-middle: -4px;
+  --float-y-end: 12px;
+  --float-y-rotate-start: 4deg;
+  --float-y-rotate-end: -7deg;
+  --float-y-duration: 2.9s;
+  --float-y-delay: 0.9s;
+  --float-y-direction: alternate;
+  --twinkle-duration: 4.3s;
+  --twinkle-delay: 0.2s;
+  --twinkle-start: 0.9;
+  --twinkle-end: 1.05;
+}
+
+.topIcon6 {
+  --float-x-start: -9px;
+  --float-x-middle: -5px;
+  --float-x-end: 14px;
+  --float-x-rotate-start: 5deg;
+  --float-x-rotate-end: -7deg;
+  --float-x-duration: 4.4s;
+  --float-x-delay: 0.6s;
+  --float-x-direction: alternate-reverse;
+  --float-y-start: -13px;
+  --float-y-middle: 5px;
+  --float-y-end: 9px;
+  --float-y-rotate-start: -6deg;
+  --float-y-rotate-end: 6deg;
+  --float-y-duration: 5.8s;
+  --float-y-delay: 0.3s;
+  --float-y-direction: alternate-reverse;
+  --twinkle-duration: 6.2s;
+  --twinkle-delay: 0.8s;
+  --twinkle-start: 0.95;
+  --twinkle-end: 1.08;
+}
+
+.iconTwinkle {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  animation: iconTwinkle var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+}
+
+.topIcon .flyAnimationX,
+.topIcon .flyAnimationY,
+.topIcon .iconTwinkle {
+  animation-play-state: paused;
+}
+
+.topIcon.is-animated .flyAnimationX,
+.topIcon.is-animated .flyAnimationY,
+.topIcon.is-animated .iconTwinkle {
+  animation-play-state: running;
+}
+
+@keyframes iconTwinkle {
+  from {
+    transform: scale(var(--twinkle-start, 0.94)) rotate(-5deg);
+  }
+
+  to {
+    transform: scale(var(--twinkle-end, 1.06)) rotate(5deg);
+  }
+}
+
+.topIconGraphic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgba(214, 107, 159, 0.32));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flyAnimationX,
+  .flyAnimationY,
+  .iconTwinkle {
+    animation: none;
+  }
+}
+
+/* =================================
+   画像のアニメーション
+================================= */
+.imageAnimation {
+  opacity: 0;
+}
+
+.imageAnimation.is-animated {
+  animation-name: imageFadeUpkeyframes;
+  animation-duration: 1.2s;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+}
+
+.topCharacter.imageAnimation.is-animated {
+  animation-delay: 0.1s;
+  animation-name: imageFadeLeftkeyframes;
+  animation-duration: 1.2s;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+}
+
+.aboutCharacter.imageAnimation.is-animated {
+  animation-name: imageFadeLeftkeyframes;
+  animation-duration: 1.2s;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+}
+
+@keyframes imageFadeLeftkeyframes {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes imageFadeUpkeyframes {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   リンクボタン
+================================= */
+.linkButton {
+  position: relative;
+  display: inline-block;
+  padding: 12px 46px 12px 24px;
+  margin: 6px 2px;
+  color: var(--color-accent-strong);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 20px rgba(104, 51, 82, 0.1);
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  border: 1px solid rgba(214, 107, 159, 0.46);
+  border-radius: 999px;
+}
+
+.linkButton:hover {
+  color: #fff;
+  background-color: var(--color-accent);
+  box-shadow: 0 10px 24px rgba(156, 71, 117, 0.22);
+}
+
+.linkButton:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transition: right .3s;
+  width: 6px;
+  height: 6px;
+  border-top: solid 2px var(--color-accent);
+  border-right: solid 2px var(--color-accent);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.linkButton:hover:after {
+  right: 7px;
+  border-color: #fff;
+}
+
