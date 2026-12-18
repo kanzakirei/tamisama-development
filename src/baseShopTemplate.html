@@ -12,10 +12,13 @@
   {BackgroundTag}
   {JQueryTag}
   {GoogleAnalyticsTag}
-
+  <!-- Title -->
   <title>{ShopName}</title>
+  <!-- CSS -->
   <link type="text/css" rel="stylesheet" href="css/base.css">
   <link type="text/css" rel="stylesheet" href="css/shop.css">
+  <!-- JavaScript -->
+  <script src="js/shop.js" defer></script>
 </head>
 
 <body>
@@ -84,32 +87,54 @@
 
         <!-- 商品画像 -->
         <div class="baseItemGallery">
-
           <div class="baseItemMainImage">
             {block:ItemImage1}
               <img src="{ItemImage1URL-1280}" alt="{ItemTitle}">
             {/block:ItemImage1}
-
             {block:NoItemImage1}
               <img src="{ItemNoImageURL}" alt="{ItemTitle}">
             {/block:NoItemImage1}
           </div>
 
           <div class="baseItemSubImages">
-            {block:ItemImage2}
-              <img src="{ItemImage2URL-500}" alt="{ItemTitle}">
-            {/block:ItemImage2}
-            {block:ItemImage3}
-              <img src="{ItemImage3URL-500}" alt="{ItemTitle}">
-            {/block:ItemImage3}
-            {block:ItemImage4}
-              <img src="{ItemImage4URL-500}" alt="{ItemTitle}">
-            {/block:ItemImage4}
-            {block:ItemImage5}
-              <img src="{ItemImage5URL-500}" alt="{ItemTitle}">
-            {/block:ItemImage5}
-          </div>
 
+            {block:ItemImage1}
+              <img src="{ItemImage1URL-500}"
+                  data-large="{ItemImage1URL-1280}"
+                  alt="{ItemTitle}"
+                  class="is-active"
+                  loading="lazy">
+            {/block:ItemImage1}
+
+            {block:ItemImage2}
+              <img src="{ItemImage2URL-500}"
+                  data-large="{ItemImage2URL-1280}"
+                  alt="{ItemTitle}"
+                  loading="lazy">
+            {/block:ItemImage2}
+
+            {block:ItemImage3}
+              <img src="{ItemImage3URL-500}"
+                  data-large="{ItemImage3URL-1280}"
+                  alt="{ItemTitle}"
+                  loading="lazy">
+            {/block:ItemImage3}
+
+            {block:ItemImage4}
+              <img src="{ItemImage4URL-500}"
+                  data-large="{ItemImage4URL-1280}"
+                  alt="{ItemTitle}"
+                  loading="lazy">
+            {/block:ItemImage4}
+
+            {block:ItemImage5}
+              <img src="{ItemImage5URL-500}"
+                  data-large="{ItemImage5URL-1280}"
+                  alt="{ItemTitle}"
+                  loading="lazy">
+            {/block:ItemImage5}
+
+          </div>
         </div>
 
         <!-- 商品情報 -->
@@ -121,6 +146,11 @@
 
           <!-- 価格 -->
           <p class="baseItemPrice">{ItemPrice}</p>
+
+          <!-- 送料・注意事項 -->
+          <div class="baseItemNotice">
+            {ItemAttentionTag}
+          </div>
 
           <!-- 購入操作 -->
           <div class="baseItemActionControls">
@@ -148,11 +178,6 @@
           {block:NoItemStock}
             <p class="baseItemSoldout">SOLD OUT</p>
           {/block:NoItemStock}
-
-          <!-- 送料・注意事項 -->
-          <div class="baseItemNotice">
-            {ItemAttentionTag}
-          </div>
 
         </div>
 

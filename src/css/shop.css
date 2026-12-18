@@ -183,6 +183,14 @@
   font-weight: 700;
 }
 
+/* 送料無料・注意事項 */
+.baseItemNotice {
+  margin-top: -15px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 .baseItemDescription {
   margin: 30px 0;
   color: var(--color-muted);
@@ -242,6 +250,12 @@
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* 購入ボタン */
+.baseItemPurchase .purchaseButton button {
+  background-color: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
 }
 
 /* 売り切れ表示 */
@@ -512,6 +526,38 @@
   width: fit-content;
   margin: 24px auto 0;
   text-align: center;
+}
+
+/* =================================
+   サブ画像切り替え
+================================= */
+
+/* サブ画像：クリック操作 */
+.baseItemSubImages {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.baseItemSubImages img {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.2s, outline 0.2s;
+}
+
+.baseItemSubImages img:hover {
+  opacity: 0.7;
+}
+
+.baseItemSubImages img.is-active {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: -2px;
+}
+
+/* 画像選択時のフォーカス */
+.baseItemSubImages img.is-active {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: -2px;
 }
 
 /* =================================
