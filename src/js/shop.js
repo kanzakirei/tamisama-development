@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -25,12 +24,30 @@
 
     if (!mainImage || !largeImage) return;
 
-    // メイン画像を切り替え
-    mainImage.src = largeImage;
+    // 同じ画像なら何もしない
+    if (mainImage.src === new URL(largeImage, location.href).href) return;
 
     // 選択中のサムネイルを更新
     gallery.querySelectorAll(".baseItemSubImages img").forEach((image) => {
       image.classList.toggle("is-active", image === thumbnail);
     });
+
+    // フェードアウト
+    mainImage.style.opacity = "0";
+
+    const changeImage = () => {
+      mainImage.src = largeImage;
+
+      mainImage.onload = () => {
+        mainImage.style.opacity = "1";
+      };
+
+      // キャッシュ済み画像への対応
+      if (mainImage.complete) {
+        mainImage.style.opacity = "1";
+      }
+    };
+
+    setTimeout(changeImage, 250);
   });
 })();

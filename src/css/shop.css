@@ -527,12 +527,23 @@
   margin: 24px auto 0;
   text-align: center;
 }
-
 /* =================================
-   サブ画像切り替え
+   商品画像：サムネイル切り替え
 ================================= */
 
-/* サブ画像：クリック操作 */
+.baseItemMainImage {
+  position: relative;
+}
+
+.baseItemMainImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.25s ease;
+}
+
+/* サブ画像 */
 .baseItemSubImages {
   position: relative;
   z-index: 2;
@@ -540,18 +551,31 @@
 }
 
 .baseItemSubImages img {
+  display: block;
   pointer-events: auto;
   cursor: pointer;
-  transition: opacity 0.2s, outline 0.2s;
+  border: 2px solid transparent;
+  box-sizing: border-box;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
 }
 
+/* ホバー */
 .baseItemSubImages img:hover {
   opacity: 0.7;
 }
 
+/* 選択中 */
 .baseItemSubImages img.is-active {
-  outline: 2px solid var(--color-accent);
-  outline-offset: -2px;
+  border-color: var(--color-accent-strong);
+  opacity: 1;
+}
+
+/* キーボード操作 */
+.baseItemSubImages img:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
 }
 
 /* =================================
