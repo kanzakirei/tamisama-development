@@ -1,0 +1,192 @@
+<!-- include common/header.html -->
+<!-- include common/footerTop.html -->
+<!-- include common/footerShop.html -->
+<!-- include common/footerBottom.html -->
+<!-- base href="https://tamisama.ik-aqua.workers.dev" -->
+{block:NotLoadItemsPage}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- BASE必須タグ -->
+  {FaviconTag}
+  {BackgroundTag}
+  {JQueryTag}
+  {GoogleAnalyticsTag}
+
+  <title>{ShopName}</title>
+  <link type="text/css" rel="stylesheet" href="css/base.css">
+  <link type="text/css" rel="stylesheet" href="css/shop.css">
+</head>
+
+<body>
+  <header>
+    <!-- BASE Menu -->
+    <div class="baseMenuArea">
+      {BASEMenuTag}
+    </div>
+  </header>
+
+  <main class="baseMain">
+    <!-- BASE Shop Title -->
+    <div class="baseTitleArea titleText neonText center">
+      <p class="splitTextAnimation playAnimation is-animated">
+        {LogoTag}
+      </p>
+    </div>
+
+    <!-- BASE 商品一覧 -->
+    {block:IndexPage}
+    <section class="baseProducts">
+
+      {block:HasItems}
+      <div class="worksGrid">
+
+        {block:Items}
+        <a class="workCard" href="{ItemPageURL}">
+
+          <div class="workVisual">
+
+            {block:ItemImage1}
+              <img src="{ItemImage1URL-500}" alt="{ItemTitle}" loading="lazy" decoding="async">
+            {/block:ItemImage1}
+
+            {block:NoItemImage1}
+              <img src="{ItemNoImageURL}" alt="{ItemTitle}" loading="lazy" decoding="async">
+            {/block:NoItemImage1}
+
+          </div>
+
+          <div class="workInfo">
+            <span>OFFICIAL SHOP</span>
+            <h2>{ItemTitle}</h2>
+            <p>{ItemPrice}</p>
+          </div>
+
+        </a>
+        {/block:Items}
+
+      </div>
+      {/block:HasItems}
+
+      {block:NoItems}
+        <p class="baseNoProducts">現在、販売中の商品はありません。</p>
+      {/block:NoItems}
+
+    </section>
+    {/block:IndexPage}
+
+    <!-- 商品詳細ページ -->
+    {block:ItemPage}
+    <section class="baseItem">
+
+      <div class="baseItemLayout">
+
+        <!-- 商品画像 -->
+        <div class="baseItemGallery">
+
+          <div class="baseItemMainImage">
+            {block:ItemImage1}
+              <img src="{ItemImage1URL-1280}" alt="{ItemTitle}">
+            {/block:ItemImage1}
+
+            {block:NoItemImage1}
+              <img src="{ItemNoImageURL}" alt="{ItemTitle}">
+            {/block:NoItemImage1}
+          </div>
+
+          <div class="baseItemSubImages">
+
+            {block:ItemImage2}
+              <img src="{ItemImage2URL-500}" alt="{ItemTitle}">
+            {/block:ItemImage2}
+
+            {block:ItemImage3}
+              <img src="{ItemImage3URL-500}" alt="{ItemTitle}">
+            {/block:ItemImage3}
+
+            {block:ItemImage4}
+              <img src="{ItemImage4URL-500}" alt="{ItemTitle}">
+            {/block:ItemImage4}
+
+            {block:ItemImage5}
+              <img src="{ItemImage5URL-500}" alt="{ItemTitle}">
+            {/block:ItemImage5}
+
+          </div>
+        </div>
+
+        <!-- 商品情報 -->
+        <div class="baseItemInfo">
+
+          <span class="baseItemLabel">OFFICIAL SHOP</span>
+
+          <h1>{ItemTitle}</h1>
+
+          <p class="baseItemPrice">{ItemPrice}</p>
+
+          <div class="baseItemDescription">
+            {ItemDetail}
+          </div>
+
+          <!-- 購入ボタン -->
+          <div class="baseItemPurchase">
+            {block:PurchaseForm}
+              {ItemSelectTag}
+              {PurchaseButton}
+            {/block:PurchaseForm}
+          </div>
+
+          {block:NoItemStock}
+            <p class="baseItemSoldout">SOLD OUT</p>
+          {/block:NoItemStock}
+          
+          <!-- 送料・通報 -->
+          <div class="baseItemNotice">
+            {ItemAttentionTag}
+          </div>
+
+          <div class="baseItemReport">
+            {IllegalReportTag}
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+    {/block:ItemPage}
+
+    {PageContents}
+  </main>
+  <footer>
+  </footer>
+</body>
+</html>
+{/block:NotLoadItemsPage}
+
+{block:LoadItemsPage}
+
+{block:Items}
+<article class="baseProduct">
+
+  <a href="{ItemPageURL}" class="baseProductLink">
+
+    <div class="baseProductImage">
+      {block:ItemImage1}
+        <img src="{ItemImage1URL-500}" alt="{ItemTitle}">
+      {/block:ItemImage1}
+
+      {block:NoItemImage1}
+        <img src="{ItemNoImageURL}" alt="{ItemTitle}">
+      {/block:NoItemImage1}
+    </div>
+
+    <h2 class="baseProductName">{ItemTitle}</h2>
+    <p class="baseProductPrice">{ItemPrice}</p>
+
+  </a>
+
+</article>
+{/block:Items}
+
+{/block:LoadItemsPage}
