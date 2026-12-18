@@ -110,14 +110,9 @@
   padding: 60px 0;
 }
 
-@media (max-width: 700px) {
-  .baseProductGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 14px;
-  }
-}
-
-/* BASE 商品詳細 */
+/* =================================
+   BASE 商品詳細
+================================= */
 
 .baseItem {
   width: min(1100px, 92%);
@@ -195,15 +190,51 @@
   overflow-wrap: anywhere;
 }
 
-/* 購入ボタン */
+/* =================================
+   商品詳細：購入操作エリア
+================================= */
 
 .baseItemPurchase {
   margin-top: 30px;
 }
 
+/* 個数選択と購入ボタンを横並び */
+.baseItemPurchase #purchase_form {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  width: 100%;
+}
+
+/* 個数選択 */
+.baseItemPurchase #itemSelect {
+  flex: 0 0 90px;
+  min-width: 0;
+}
+
+/* 数量ラベル */
+.baseItemPurchase #amountSelectWrap {
+  width: 100%;
+}
+
+/* 数量セレクト */
+.baseItemPurchase #amountSelect {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 購入ボタンの親要素 */
+.baseItemPurchase .purchaseButton {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* 購入ボタン */
 .baseItemPurchase .purchaseButton__btn {
+  display: block;
   width: 100%;
   min-height: 54px;
+  box-sizing: border-box;
   border: none;
   border-radius: 8px;
   background: var(--color-ink);
@@ -213,13 +244,43 @@
   cursor: pointer;
 }
 
+/* 売り切れ表示 */
 .baseItemSoldout {
   margin-top: 12px;
   color: var(--color-muted);
   font-weight: 700;
 }
 
-/* INQUIRY / CONTACT */
+/* =================================
+   商品詳細：通報リンク
+================================= */
+
+.baseItemReport {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.baseItemReport #openIllegalReport {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--color-ink);
+  border-radius: 6px;
+  color: var(--color-ink);
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.baseItemReport #openIllegalReport:hover {
+  opacity: 0.65;
+}
+
+/* =================================
+   INQUIRY / CONTACT
+================================= */
 
 .inquirySection {
   width: 100%;
@@ -306,16 +367,15 @@
   font: inherit;
 }
 
-/* PRIVACY POLICY */
+/* =================================
+   PRIVACY POLICY
+================================= */
 
 #privacy {
   width: 100%;
   max-width: 1000px;
   box-sizing: border-box;
   padding: 0 20px;
-  margin: 60px auto;
-  color: var(--color-ink);
-  line-height: 1.8;
   margin: 60px auto;
   color: var(--color-ink);
   line-height: 1.8;
@@ -363,7 +423,9 @@
   overflow-wrap: anywhere;
 }
 
-/* LAW / 特定商取引法 */
+/* =================================
+   LAW / 特定商取引法
+================================= */
 
 #law {
   width: 100%;
@@ -411,7 +473,9 @@
   align-items: center;
 }
 
-/* 通報ウィンドウ */
+/* =================================
+   通報ウィンドウ
+================================= */
 
 .irContainer {
   width: 30% !important;
@@ -442,7 +506,7 @@
   box-sizing: border-box;
 }
 
-/* 通報ボタン */
+/* 通報フォームの送信ボタン */
 .irContainer #x_illegalReportForm #checkSubmit {
   display: block;
   width: fit-content;
@@ -450,9 +514,17 @@
   text-align: center;
 }
 
-/* スマートフォン */
+/* =================================
+   スマートフォン
+================================= */
+
 @media (max-width: 954px) {
-  
+
+  .baseProductGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+
   .baseItem {
     margin-top: 30px;
   }
@@ -468,7 +540,6 @@
   }
 
   /* BASEメニュー */
-
   .baseMenuArea {
     position: absolute;
     top: 0;
@@ -479,9 +550,8 @@
     display: flex;
     align-items: center;
   }
-  
-  /* INQUIRY / CONTACT */
 
+  /* INQUIRY / CONTACT */
   .inquirySection {
     margin: 40px auto;
   }
@@ -491,7 +561,6 @@
   }
 
   /* PRIVACY POLICY */
-
   #privacy {
     width: calc(100% - 32px);
     margin: 40px auto;
@@ -502,7 +571,6 @@
   }
 
   /* LAW / 特定商取引法 */
-
   #law {
     margin: 40px auto;
   }

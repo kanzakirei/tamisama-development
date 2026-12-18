@@ -77,6 +77,7 @@
 
     <!-- 商品詳細ページ -->
     {block:ItemPage}
+
     <section class="baseItem">
 
       <div class="baseItemLayout">
@@ -95,24 +96,20 @@
           </div>
 
           <div class="baseItemSubImages">
-
             {block:ItemImage2}
               <img src="{ItemImage2URL-500}" alt="{ItemTitle}">
             {/block:ItemImage2}
-
             {block:ItemImage3}
               <img src="{ItemImage3URL-500}" alt="{ItemTitle}">
             {/block:ItemImage3}
-
             {block:ItemImage4}
               <img src="{ItemImage4URL-500}" alt="{ItemTitle}">
             {/block:ItemImage4}
-
             {block:ItemImage5}
               <img src="{ItemImage5URL-500}" alt="{ItemTitle}">
             {/block:ItemImage5}
-
           </div>
+
         </div>
 
         <!-- 商品情報 -->
@@ -122,31 +119,39 @@
 
           <h1>{ItemTitle}</h1>
 
+          <!-- 価格 -->
           <p class="baseItemPrice">{ItemPrice}</p>
 
-          <div class="baseItemDescription">
-            {ItemDetail}
+          <!-- 購入操作 -->
+          <div class="baseItemActionControls">
+
+            <!-- 個数選択・購入ボタン -->
+            <div class="baseItemPurchase">
+              {block:PurchaseForm}
+                {ItemSelectTag}
+                {PurchaseButton}
+              {/block:PurchaseForm}
+            </div>
+
+            <!-- 違反商品の通報 -->
+            <div class="baseItemReport">
+              {IllegalReportTag}
+            </div>
+
           </div>
 
-          <!-- 購入ボタン -->
-          <div class="baseItemPurchase">
-            {block:PurchaseForm}
-              {ItemSelectTag}
-              {PurchaseButton}
-            {/block:PurchaseForm}
+          <!-- 商品説明 -->
+          <div class="baseItemDescription">
+            {ItemDetail}
           </div>
 
           {block:NoItemStock}
             <p class="baseItemSoldout">SOLD OUT</p>
           {/block:NoItemStock}
-          
-          <!-- 送料・通報 -->
+
+          <!-- 送料・注意事項 -->
           <div class="baseItemNotice">
             {ItemAttentionTag}
-          </div>
-
-          <div class="baseItemReport">
-            {IllegalReportTag}
           </div>
 
         </div>
@@ -154,6 +159,7 @@
       </div>
 
     </section>
+
     {/block:ItemPage}
 
     {PageContents}
