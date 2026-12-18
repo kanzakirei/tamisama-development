@@ -159,8 +159,6 @@ div.center {
   text-shadow: 0 2px 8px rgba(156, 71, 117, 0.18);
 }
 
-
-
 .titleText {
   margin-bottom: clamp(18px, 2.5vw, 32px);
   font-family: APFont, sans-serif;
@@ -187,7 +185,7 @@ div.center {
 
 @font-face {
   font-family: 'APFont';
-  src: url("../font/AP.ttf");
+  src: url("../font/AP.ttf") format("truetype");
 }
 
 /* スクロールガイド */
