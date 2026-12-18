@@ -196,9 +196,117 @@
   box-shadow: 0 24px 80px rgba(43, 18, 45, 0.38);
 }
 
+.galleryDialog[open] {
+  animation: galleryDialogPop 0.5s cubic-bezier(0.2, 0.9, 0.28, 1.18) both;
+}
+
+.galleryDialog::before,
+.galleryDialog::after {
+  position: absolute;
+  z-index: 2;
+  color: var(--color-accent);
+  font-family: sans-serif;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(214, 107, 159, 0.42);
+  pointer-events: none;
+  animation: galleryDialogTwinkle 0.65s 0.14s cubic-bezier(0.2, 0.9, 0.28, 1.2) both;
+}
+
+.galleryDialog::before {
+  content: "\2727";
+  top: 16px;
+  left: 18px;
+  font-size: 28px;
+}
+
+.galleryDialog::after {
+  content: "\2661";
+  right: 18px;
+  bottom: 18px;
+  font-size: 30px;
+  animation-delay: 0.26s;
+}
+
 .galleryDialog::backdrop {
   background: rgba(43, 24, 45, 0.72);
   backdrop-filter: blur(8px);
+  animation: galleryBackdropReveal 0.3s ease both;
+}
+
+.galleryDialog[open] .galleryDialogImage {
+  animation: galleryDialogImageReveal 0.52s 0.06s cubic-bezier(0.2, 0.9, 0.28, 1.2) both;
+}
+
+.galleryDialog[open] .galleryDialogInfo {
+  animation: galleryDialogInfoReveal 0.4s 0.12s ease-out both;
+}
+
+@keyframes galleryDialogPop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9) rotate(-0.8deg);
+  }
+
+  68% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02) rotate(0.25deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@keyframes galleryDialogTwinkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-28deg);
+  }
+
+  68% {
+    opacity: 1;
+    transform: scale(1.18) rotate(8deg);
+  }
+
+  100% {
+    opacity: 0.9;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes galleryBackdropReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes galleryDialogImageReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.94) rotate(-1deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes galleryDialogInfoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .galleryDialogLayout {
@@ -600,6 +708,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .galleryDialog[open],
+  .galleryDialog::before,
+  .galleryDialog::after,
+  .galleryDialog::backdrop,
+  .galleryDialog[open] .galleryDialogImage,
+  .galleryDialog[open] .galleryDialogInfo {
+    animation: none;
+  }
+
   .content .indexGalleryBorderIcon {
     animation: none;
   }
