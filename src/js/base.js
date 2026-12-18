@@ -58,21 +58,21 @@ window.addEventListener('scroll', () => {
 //   playSplitTextAnimation();
 // }, 1000); // 3000ミリ秒後に発火
 
-function request(_endPoint, _json, _onSuccessed = null, _onErrored = null) {
+function request(endpoint, payload, onSuccess = null, onError = null) {
   const headers = new Headers();
   headers.append('Content-Type', 'application/x-www-form-urlencoded');
-  const req = new Request(_endPoint, {
+  const req = new Request(endpoint, {
     method: 'POST',
     mode: 'no-cors',
     headers: headers,
-    body: _json
+    body: payload
   });
   fetch(req)
     .then(response => {
-      if (_onSuccessed != null) _onSuccessed(response);
+      if (onSuccess != null) onSuccess(response);
     })
     .catch(error => {
-      if (_onErrored != null) _onErrored(error);
+      if (onError != null) onError(error);
     });
 }
 
