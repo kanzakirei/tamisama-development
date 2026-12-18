@@ -10,6 +10,9 @@
   overflow: hidden;
   isolation: isolate;
   background:
+    radial-gradient(circle at 18% 27%, rgba(214, 107, 159, 0.2) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 23%, rgba(185, 143, 197, 0.24) 0 2px, transparent 3px),
+    radial-gradient(circle at 76% 57%, rgba(214, 107, 159, 0.16) 0 1px, transparent 2px),
     radial-gradient(ellipse at 50% 43%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.36) 27%, transparent 52%),
     linear-gradient(155deg, var(--color-canvas) 0%, #fff0f6 58%, #f8d9e8 100%);
   visibility: visible;
@@ -54,14 +57,47 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  padding: clamp(24px, 4vw, 36px) clamp(30px, 5vw, 48px);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  border-radius: 32px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(255, 246, 251, 0.58));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 16px 44px rgba(104, 51, 82, 0.12);
+  backdrop-filter: blur(10px);
   animation: loadingReveal 0.85s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+#loadingLogo::before,
+#loadingLogo::after {
+  position: absolute;
+  color: var(--color-accent);
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(214, 107, 159, 0.38);
+  pointer-events: none;
+  animation: loadingSparkle 2.4s ease-in-out infinite;
+}
+
+#loadingLogo::before {
+  content: "\2728";
+  top: -17px;
+  right: 24px;
+  font-size: 26px;
+}
+
+#loadingLogo::after {
+  content: "\2661";
+  bottom: 12px;
+  left: 14px;
+  font-size: 24px;
+  animation-delay: 0.65s;
 }
 
 #loadingLogo img {
   display: block;
   width: clamp(76px, 9vw, 108px);
   height: auto;
-  filter: saturate(0.82) drop-shadow(0 8px 20px rgba(214, 107, 159, 0.28));
+  filter: saturate(1.04) drop-shadow(0 8px 20px rgba(214, 107, 159, 0.3));
   animation: loadingMarkFloat 3s ease-in-out 0.85s infinite;
 }
 
@@ -71,6 +107,16 @@
   font-size: clamp(10px, 1vw, 12px);
   font-weight: 700;
   letter-spacing: 0.28em;
+}
+
+.loadingTitle::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 6px;
+  margin: 10px auto 0;
+  background: radial-gradient(circle, var(--color-accent) 2px, transparent 2.5px) 0 50% / 8px 6px repeat-x;
+  animation: loadingDots 1s ease-in-out infinite;
 }
 
 #loading.fadeOut {
@@ -102,6 +148,32 @@
 
   50% {
     transform: translateY(-7px);
+  }
+}
+
+@keyframes loadingSparkle {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.86) rotate(-8deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+@keyframes loadingDots {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
   }
 }
 
@@ -145,6 +217,9 @@
 @media (prefers-reduced-motion: reduce) {
   #loadingLogo,
   #loadingLogo img,
+  #loadingLogo::before,
+  #loadingLogo::after,
+  .loadingTitle::after,
   #loading::before,
   #loading::after {
     animation: none;
