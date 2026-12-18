@@ -411,6 +411,45 @@
   align-items: center;
 }
 
+/* 通報ウィンドウ */
+
+.irContainer {
+  width: 30% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+
+/* フォーム全体 */
+.irContainer #x_illegalReportForm {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* 見出し・入力欄 */
+.irContainer #x_illegalReportForm legend,
+.irContainer #x_illegalReportForm .input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* セレクトボックス・テキストエリア */
+.irContainer #x_illegalReportForm select,
+.irContainer #x_illegalReportForm textarea {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* 通報ボタン */
+.irContainer #x_illegalReportForm #checkSubmit {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  text-align: center;
+}
+
 /* スマートフォン */
 @media (max-width: 954px) {
   
@@ -470,5 +509,10 @@
 
   #law h2 {
     font-size: 20px;
+  }
+
+  /* 通報ウィンドウ */
+  .irContainer {
+    width: 90% !important;
   }
 }
