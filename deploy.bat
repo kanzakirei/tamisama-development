@@ -6,7 +6,7 @@ call SSG.exe
 endlocal
 
 set "FROM=C:\Git\kanzakirei\tamisama-development\output"
-set "TO=C:\Git\kanzakirei\tamisama"
+set "TO=C:\Git\yukiyanagisaku\tamisama"
 
 robocopy "%FROM%" "%TO%" /mir /xd ".git"
 if %errorlevel% geq 8 exit /b 1
