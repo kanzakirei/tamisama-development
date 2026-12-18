@@ -1,8 +1,10 @@
+
 <!-- include common/header.html -->
 <!-- include common/footerTop.html -->
 <!-- include common/footerShop.html -->
 <!-- include common/footerBottom.html -->
 <!-- base href="https://tamisama.pages.dev" -->
+
 {block:NotLoadItemsPage}
 <!DOCTYPE html>
 <html lang="ja">
@@ -12,32 +14,51 @@
   {BackgroundTag}
   {JQueryTag}
   {GoogleAnalyticsTag}
+
   <!-- Title -->
   <title>{ShopName}</title>
+
   <!-- CSS -->
   <link type="text/css" rel="stylesheet" href="css/base.css">
   <link type="text/css" rel="stylesheet" href="css/shop.css">
+
   <!-- JavaScript -->
   <script src="js/shop.js" defer></script>
 </head>
 
 <body>
+
+  <!-- =================================
+       HEADER
+  ================================== -->
   <header>
+
     <!-- BASE Menu -->
     <div class="baseMenuArea">
       {BASEMenuTag}
     </div>
+
   </header>
 
+
+  <!-- =================================
+       MAIN
+  ================================== -->
   <main class="baseMain">
-    <!-- BASE Shop Title -->
+
+    <!-- =================================
+         BASE SHOP TITLE
+    ================================== -->
     <div class="baseTitleArea titleText neonText center">
       <p class="splitTextAnimation playAnimation is-animated">
         {LogoTag}
       </p>
     </div>
 
-    <!-- BASE 商品一覧 -->
+
+    <!-- =================================
+         BASE 商品一覧
+    ================================== -->
     {block:IndexPage}
     <section class="baseProducts">
 
@@ -47,18 +68,30 @@
         {block:Items}
         <a class="workCard" href="{ItemPageURL}">
 
+          <!-- 商品画像 -->
           <div class="workVisual">
 
             {block:ItemImage1}
-              <img src="{ItemImage1URL-500}" alt="{ItemTitle}" loading="lazy" decoding="async">
+            <img
+              src="{ItemImage1URL-500}"
+              alt="{ItemTitle}"
+              loading="lazy"
+              decoding="async"
+            >
             {/block:ItemImage1}
 
             {block:NoItemImage1}
-              <img src="{ItemNoImageURL}" alt="{ItemTitle}" loading="lazy" decoding="async">
+            <img
+              src="{ItemNoImageURL}"
+              alt="{ItemTitle}"
+              loading="lazy"
+              decoding="async"
+            >
             {/block:NoItemImage1}
 
           </div>
 
+          <!-- 商品情報 -->
           <div class="workInfo">
             <span>OFFICIAL SHOP</span>
             <h2>{ItemTitle}</h2>
@@ -71,71 +104,100 @@
       </div>
       {/block:HasItems}
 
+      <!-- 商品がない場合 -->
       {block:NoItems}
-        <p class="baseNoProducts">現在、販売中の商品はありません。</p>
+      <p class="baseNoProducts">
+        現在、販売中の商品はありません。
+      </p>
       {/block:NoItems}
 
     </section>
     {/block:IndexPage}
 
-    <!-- 商品詳細ページ -->
-    {block:ItemPage}
 
+    <!-- =================================
+         BASE 商品詳細
+    ================================== -->
+    {block:ItemPage}
     <section class="baseItem">
 
       <div class="baseItemLayout">
 
         <!-- 商品画像 -->
         <div class="baseItemGallery">
+
+          <!-- メイン画像 -->
           <div class="baseItemMainImage">
+
             {block:ItemImage1}
-              <img src="{ItemImage1URL-1280}" alt="{ItemTitle}">
+            <img
+              src="{ItemImage1URL-1280}"
+              alt="{ItemTitle}"
+            >
             {/block:ItemImage1}
+
             {block:NoItemImage1}
-              <img src="{ItemNoImageURL}" alt="{ItemTitle}">
+            <img
+              src="{ItemNoImageURL}"
+              alt="{ItemTitle}"
+            >
             {/block:NoItemImage1}
+
           </div>
 
+          <!-- サムネイル画像 -->
           <div class="baseItemSubImages">
 
             {block:ItemImage1}
-              <img src="{ItemImage1URL-500}"
-                  data-large="{ItemImage1URL-1280}"
-                  alt="{ItemTitle}"
-                  class="is-active"
-                  loading="lazy">
+            <img
+              src="{ItemImage1URL-500}"
+              data-large="{ItemImage1URL-1280}"
+              alt="{ItemTitle}"
+              class="is-active"
+              loading="lazy"
+            >
             {/block:ItemImage1}
 
             {block:ItemImage2}
-              <img src="{ItemImage2URL-500}"
-                  data-large="{ItemImage2URL-1280}"
-                  alt="{ItemTitle}"
-                  loading="lazy">
+            <img
+              src="{ItemImage2URL-500}"
+              data-large="{ItemImage2URL-1280}"
+              alt="{ItemTitle}"
+              loading="lazy"
+            >
             {/block:ItemImage2}
 
             {block:ItemImage3}
-              <img src="{ItemImage3URL-500}"
-                  data-large="{ItemImage3URL-1280}"
-                  alt="{ItemTitle}"
-                  loading="lazy">
+            <img
+              src="{ItemImage3URL-500}"
+              data-large="{ItemImage3URL-1280}"
+              alt="{ItemTitle}"
+              loading="lazy"
+            >
             {/block:ItemImage3}
 
             {block:ItemImage4}
-              <img src="{ItemImage4URL-500}"
-                  data-large="{ItemImage4URL-1280}"
-                  alt="{ItemTitle}"
-                  loading="lazy">
+            <img
+              src="{ItemImage4URL-500}"
+              data-large="{ItemImage4URL-1280}"
+              alt="{ItemTitle}"
+              loading="lazy"
+            >
             {/block:ItemImage4}
 
             {block:ItemImage5}
-              <img src="{ItemImage5URL-500}"
-                  data-large="{ItemImage5URL-1280}"
-                  alt="{ItemTitle}"
-                  loading="lazy">
+            <img
+              src="{ItemImage5URL-500}"
+              data-large="{ItemImage5URL-1280}"
+              alt="{ItemTitle}"
+              loading="lazy"
+            >
             {/block:ItemImage5}
 
           </div>
+
         </div>
+
 
         <!-- 商品情報 -->
         <div class="baseItemInfo">
@@ -144,7 +206,7 @@
 
           <h1>{ItemTitle}</h1>
 
-          <!-- 価格 -->
+          <!-- 商品価格 -->
           <p class="baseItemPrice">{ItemPrice}</p>
 
           <!-- 送料・注意事項 -->
@@ -152,15 +214,20 @@
             {ItemAttentionTag}
           </div>
 
-          <!-- 購入操作 -->
+
+          <!-- =================================
+               購入操作エリア
+          ================================== -->
           <div class="baseItemActionControls">
 
             <!-- 個数選択・購入ボタン -->
             <div class="baseItemPurchase">
+
               {block:PurchaseForm}
-                {ItemSelectTag}
-                {PurchaseButton}
+              {ItemSelectTag}
+              {PurchaseButton}
               {/block:PurchaseForm}
+
             </div>
 
             <!-- 違反商品の通報 -->
@@ -170,31 +237,40 @@
 
           </div>
 
+
           <!-- 商品説明 -->
           <div class="baseItemDescription">
             {ItemDetail}
           </div>
-
-          {block:NoItemStock}
-            <p class="baseItemSoldout">SOLD OUT</p>
-          {/block:NoItemStock}
 
         </div>
 
       </div>
 
     </section>
-
     {/block:ItemPage}
 
+
+    <!-- BASEページコンテンツ -->
     {PageContents}
+
   </main>
+
+
+  <!-- =================================
+       FOOTER
+  ================================== -->
   <footer>
   </footer>
+
 </body>
 </html>
 {/block:NotLoadItemsPage}
 
+
+<!-- =================================
+     BASE 商品一覧：追加読み込み
+================================== -->
 {block:LoadItemsPage}
 
 {block:Items}
@@ -202,16 +278,26 @@
 
   <a href="{ItemPageURL}" class="baseProductLink">
 
+    <!-- 商品画像 -->
     <div class="baseProductImage">
+
       {block:ItemImage1}
-        <img src="{ItemImage1URL-500}" alt="{ItemTitle}">
+      <img
+        src="{ItemImage1URL-500}"
+        alt="{ItemTitle}"
+      >
       {/block:ItemImage1}
 
       {block:NoItemImage1}
-        <img src="{ItemNoImageURL}" alt="{ItemTitle}">
+      <img
+        src="{ItemNoImageURL}"
+        alt="{ItemTitle}"
+      >
       {/block:NoItemImage1}
+
     </div>
 
+    <!-- 商品情報 -->
     <h2 class="baseProductName">{ItemTitle}</h2>
     <p class="baseProductPrice">{ItemPrice}</p>
 

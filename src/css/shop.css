@@ -1,5 +1,8 @@
 
-/* BASE専用メインレイアウト */
+/* =================================
+   BASE 専用メインレイアウト
+================================= */
+
 .baseMain {
   padding-top: 60px;
   position: relative;
@@ -54,7 +57,11 @@
   pointer-events: auto;
 }
 
-/* BASE 商品一覧 */
+
+/* =================================
+   BASE 商品一覧
+================================= */
+
 .baseProducts {
   width: 92%;
   max-width: 1200px;
@@ -84,10 +91,10 @@
 }
 
 .baseProductImage img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .baseProductName {
@@ -110,6 +117,7 @@
   padding: 60px 0;
 }
 
+
 /* =================================
    BASE 商品詳細
 ================================= */
@@ -126,9 +134,11 @@
   align-items: start;
 }
 
+
 /* 商品画像 */
 
 .baseItemMainImage {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -137,9 +147,11 @@
 }
 
 .baseItemMainImage img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transition: opacity 0.25s ease;
 }
 
 .baseItemSubImages {
@@ -147,15 +159,44 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-top: 12px;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
 }
 
 .baseItemSubImages img {
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
   background: var(--color-image-bg);
   border-radius: 8px;
+  border: 2px solid transparent;
+  box-sizing: border-box;
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
 }
+
+/* サムネイル：ホバー */
+.baseItemSubImages img:hover {
+  opacity: 0.7;
+}
+
+/* サムネイル：選択中 */
+.baseItemSubImages img.is-active {
+  border-color: var(--color-accent);
+  opacity: 1;
+}
+
+/* サムネイル：キーボード操作 */
+.baseItemSubImages img:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 
 /* 商品情報 */
 
@@ -191,12 +232,14 @@
   line-height: 1.4;
 }
 
+/* 商品説明 */
 .baseItemDescription {
   margin: 30px 0;
   color: var(--color-muted);
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
+
 
 /* =================================
    商品詳細：購入操作エリア
@@ -206,7 +249,7 @@
   margin-top: 30px;
 }
 
-/* 個数選択と購入ボタンを横並び */
+/* 個数選択と購入ボタン */
 .baseItemPurchase #purchase_form {
   display: flex;
   align-items: flex-end;
@@ -220,12 +263,10 @@
   min-width: 0;
 }
 
-/* 数量ラベル */
 .baseItemPurchase #amountSelectWrap {
   width: 100%;
 }
 
-/* 数量セレクト */
 .baseItemPurchase #amountSelect {
   width: 100%;
   box-sizing: border-box;
@@ -239,31 +280,49 @@
 
 /* 購入ボタン */
 .baseItemPurchase .purchaseButton__btn {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-height: 54px;
   box-sizing: border-box;
   border: none;
   border-radius: 8px;
-  background: var(--color-ink);
+  background: var(--color-accent);
   color: #fff;
   font-size: 15px;
   font-weight: 700;
+  text-align: center;
   cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-/* 購入ボタン */
-.baseItemPurchase .purchaseButton button {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+/* ホバー */
+.baseItemPurchase .purchaseButton__btn:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* 売り切れ表示 */
-.baseItemSoldout {
-  margin-top: 12px;
-  color: var(--color-muted);
-  font-weight: 700;
+/* クリック */
+.baseItemPurchase .purchaseButton__btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
 }
+
+/* 売り切れ・無効状態 */
+.baseItemPurchase .purchaseButton__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+  box-shadow: none;
+}
+
 
 /* =================================
    商品詳細：通報リンク
@@ -291,6 +350,7 @@
 .baseItemReport #openIllegalReport:hover {
   opacity: 0.65;
 }
+
 
 /* =================================
    INQUIRY / CONTACT
@@ -381,6 +441,7 @@
   font: inherit;
 }
 
+
 /* =================================
    PRIVACY POLICY
 ================================= */
@@ -437,6 +498,7 @@
   overflow-wrap: anywhere;
 }
 
+
 /* =================================
    LAW / 特定商取引法
 ================================= */
@@ -487,6 +549,7 @@
   align-items: center;
 }
 
+
 /* =================================
    通報ウィンドウ
 ================================= */
@@ -527,56 +590,7 @@
   margin: 24px auto 0;
   text-align: center;
 }
-/* =================================
-   商品画像：サムネイル切り替え
-================================= */
 
-.baseItemMainImage {
-  position: relative;
-}
-
-.baseItemMainImage img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: opacity 0.25s ease;
-}
-
-/* サブ画像 */
-.baseItemSubImages {
-  position: relative;
-  z-index: 2;
-  pointer-events: auto;
-}
-
-.baseItemSubImages img {
-  display: block;
-  pointer-events: auto;
-  cursor: pointer;
-  border: 2px solid transparent;
-  box-sizing: border-box;
-  transition:
-    opacity 0.2s ease,
-    border-color 0.2s ease;
-}
-
-/* ホバー */
-.baseItemSubImages img:hover {
-  opacity: 0.7;
-}
-
-/* 選択中 */
-.baseItemSubImages img.is-active {
-  border-color: var(--color-accent);
-  opacity: 1;
-}
-
-/* キーボード操作 */
-.baseItemSubImages img:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
 
 /* =================================
    スマートフォン
@@ -584,11 +598,13 @@
 
 @media (max-width: 954px) {
 
+  /* 商品一覧 */
   .baseProductGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 14px;
   }
 
+  /* 商品詳細 */
   .baseItem {
     margin-top: 30px;
   }
