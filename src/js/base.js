@@ -18,8 +18,44 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const minimumLoadingDuration = 900;
+const loadingFadeOutOverlapRatio = 0.3;
 const loadingStartedAt = performance.now();
 let isLoaded = false;
+
+function parseCssTimeMs(value) {
+  const trimmed = (value || "").trim();
+  if (!trimmed) return 0;
+  const numeric = parseFloat(trimmed);
+  if (!Number.isFinite(numeric)) return 0;
+  return trimmed.endsWith("ms") ? numeric : numeric * 1000;
+}
+
+function getAnimationDurationMs(element) {
+  const style = window.getComputedStyle(element);
+  const durations = style.animationDuration.split(",");
+  const delays = style.animationDelay.split(",");
+
+  return durations.reduce((maxMs, rawDuration, index) => {
+    const durationMs = parseCssTimeMs(rawDuration);
+    const delayMs = parseCssTimeMs(delays[index] ?? delays[0]);
+    return durationMs > 0 ? Math.max(maxMs, durationMs + delayMs) : maxMs;
+  }, 0);
+}
+
+function isElementInViewport(element) {
+  const rect = element.getBoundingClientRect();
+  if (rect.width === 0 && rect.height === 0) {
+    return false;
+  }
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+  const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+  return (
+    rect.bottom > 0 &&
+    rect.top < viewportHeight &&
+    rect.right > 0 &&
+    rect.left < viewportWidth
+  );
+}
 
 function finishLoading() {
   if (isLoaded) return;
@@ -27,11 +63,13 @@ function finishLoading() {
   const remainingTime = Math.max(0, minimumLoadingDuration - (performance.now() - loadingStartedAt));
   window.setTimeout(() => {
     const loading = document.getElementById("loading");
+    let revealDelayMs = 0;
     if (loading) {
       loading.classList.add("fadeOut");
+      revealDelayMs = Math.round(getAnimationDurationMs(loading) * loadingFadeOutOverlapRatio);
     }
     document.documentElement.style.overflow = "visible";
-    playAnimation();
+    playAnimation(revealDelayMs);
   }, remainingTime);
 }
 
@@ -76,43 +114,73 @@ function request(endpoint, payload, onSuccess = null, onError = null) {
     });
 }
 
-function playAnimation() {
-  const scrollGuide = document.querySelector('.scrollGuide');
-  const topIcons = document.querySelectorAll('.topIcon .popUpAnimation');
+function setupScrollGuideReveal(topIcons) {
+  const scrollGuide = document.querySelector(".scrollGuide");
+  if (!scrollGuide) return;
 
-  if (scrollGuide && topIcons.length === 0) {
-    scrollGuide.classList.add('is-ready');
-  } else if (scrollGuide) {
-    let remainingIcons = topIcons.length;
-    const onIconAnimationEnd = (event) => {
-      if (event.animationName !== 'popIn') return;
-      event.currentTarget.removeEventListener('animationend', onIconAnimationEnd);
-      event.currentTarget.closest('.topIcon')?.classList.add('is-animated');
-      remainingIcons--;
-      if (remainingIcons === 0) {
-        scrollGuide.classList.add('is-ready');
-      }
-    };
-
-    topIcons.forEach((icon) => {
-      icon.addEventListener('animationend', onIconAnimationEnd);
-      icon.classList.add('is-animated');
-    });
+  if (topIcons.length === 0) {
+    scrollGuide.classList.add("is-ready");
+    return;
   }
 
-  const targets = document.querySelectorAll(".playAnimation");
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-animated'); 
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    rootMargin: "0px 0px -10% 0px"
+  let remainingIcons = topIcons.length;
+  const onIconAnimationEnd = (event) => {
+    if (event.animationName !== "popIn") return;
+    event.currentTarget.removeEventListener("animationend", onIconAnimationEnd);
+    event.currentTarget.closest(".topIcon")?.classList.add("is-animated");
+    remainingIcons--;
+    if (remainingIcons === 0) {
+      scrollGuide.classList.add("is-ready");
+    }
+  };
+
+  topIcons.forEach((icon) => {
+    icon.addEventListener("animationend", onIconAnimationEnd);
+  });
+}
+
+function playAnimation(revealDelayMs = 0) {
+  const targets = Array.from(document.querySelectorAll(".playAnimation"));
+  const topIcons = Array.from(document.querySelectorAll(".topIcon .popUpAnimation"));
+  const topIconSet = new Set(topIcons);
+
+  const inViewportTargets = [];
+  const outOfViewportTargets = [];
+
+  targets.forEach((target) => {
+    if (topIconSet.has(target) || isElementInViewport(target)) {
+      inViewportTargets.push(target);
+    } else {
+      outOfViewportTargets.push(target);
+    }
   });
 
-  targets.forEach((target) => observer.observe(target));
+  if (outOfViewportTargets.length > 0) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-animated");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: "0px 0px -10% 0px"
+    });
+
+    outOfViewportTargets.forEach((target) => observer.observe(target));
+  }
+
+  const revealInViewport = () => {
+    setupScrollGuideReveal(topIcons);
+    inViewportTargets.forEach((target) => target.classList.add("is-animated"));
+    topIcons.forEach((icon) => icon.classList.add("is-animated"));
+  };
+
+  if (revealDelayMs > 0) {
+    window.setTimeout(revealInViewport, revealDelayMs);
+  } else {
+    revealInViewport();
+  }
 }
 
 function onClickedContactButton() {
