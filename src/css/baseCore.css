@@ -86,6 +86,7 @@ main {
   position: relative;
   background-color: transparent;
   top: 0;
+  overflow-x: clip;
 }
 
 footer {
