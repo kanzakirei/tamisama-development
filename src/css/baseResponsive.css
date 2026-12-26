@@ -88,8 +88,8 @@
     position: absolute;
     z-index: 2;
     width: min(88%, 1100px);
-    left: 33%;
-    top: 40%;
+    left: 75%;
+    top: 60%;
     font-size: clamp(24px, 3vw, 40px);
     text-align: center;
     transform: translateX(-50%) rotate(-5deg);
@@ -125,6 +125,10 @@
     left: 49%;
     top: 84%;
     width: 31px;
+  }
+
+  .profile {
+    background-position: center top;
   }
 
 }
@@ -445,8 +449,8 @@
     z-index: 2;
     width: 86%;
     left: 50%;
-    top: 68%;
-    font-size: clamp(14px, 3.8vw, 100px);
+    top: 63%;
+    font-size: clamp(14px, 8.0vw, 100px);
     transform: rotate(-6deg);
     translate: -50% 0;
   }
@@ -492,6 +496,10 @@
     top: 49%;
     right: 7%;
     width: 22px;
+  }
+
+  .profile {
+    background-position: 35% center;
   }
 
   .profile::after {
