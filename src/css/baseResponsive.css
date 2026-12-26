@@ -128,7 +128,7 @@
   }
 
   .profile {
-    background-position: center top;
+    background-position: var(--top-image-pc-x, 50%) var(--top-image-pc-y, 0%);
   }
 
 }
@@ -499,7 +499,7 @@
   }
 
   .profile {
-    background-position: 35% center;
+    background-position: var(--top-image-sp-x, 35%) var(--top-image-sp-y, 50%);
   }
 
   .profile::after {
