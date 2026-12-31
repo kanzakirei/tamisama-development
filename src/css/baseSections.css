@@ -146,6 +146,7 @@
 }
 
 .aboutMessage {
+  --about-message-indent: 1em;
   position: relative;
   grid-area: message;
   width: auto;
@@ -155,7 +156,7 @@
   text-align: left;
 }
 
-.aboutMessage p {
+.aboutMessageItem {
   margin-bottom: 10px;
   padding: 10px 14px;
   line-height: 1.65;
@@ -165,6 +166,15 @@
   font-family: APFont, sans-serif;
   font-size: clamp(16px, 1.25vw, 23px);
   font-weight: 700;
+}
+
+.aboutMessageLabel,
+.aboutMessageBody {
+  padding: 0;
+}
+
+.aboutMessageBody {
+  padding-left: var(--about-message-indent, 1em);
 }
 
 .profile + .about {
